@@ -480,12 +480,19 @@ def assign_legacy_drafts(username):
 
 @app.get('/health')
 def health():
-    connection = database()
+    """Readiness probe: confirm the configured application database is reachable."""
+    connection = None
     try:
+        connection = database()
         connection.execute('SELECT 1 FROM users LIMIT 1').fetchone()
+    except Exception:
+        # Keep infrastructure details out of the public response; retain them in server logs.
+        app.logger.exception('AdaptTrail health check failed')
+        return {'status': 'unavailable'}, 503
     finally:
-        connection.close()
-    return {'status': 'ok'}
+        if connection is not None:
+            connection.close()
+    return {'status': 'ok'}, 200
 
 
 @app.after_request
