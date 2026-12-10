@@ -146,6 +146,8 @@ For exports, use Supabase's database backup/export tooling; keep exported accoun
 ## Documentation
 
 - [Feature reference](docs/FEATURES.md): detailed workflows, privacy boundaries, weather behavior and feature migrations.
+- [Operations guide](docs/OPERATIONS.md): readiness checks, deployment verification and recovery notes.
+- [Security notes](docs/SECURITY.md): current safeguards, operator responsibilities and known limitations.
 - [Stage 5 verification](docs/STAGE_5.md): completed checks, test commands and remaining sign-off requirements.
 - [Guidance rules](docs/GUIDANCE_RULES.md): rule map, sources and agricultural review requirements.
 - [Weather notices](docs/WEATHER_NOTICES.md): refresh behavior, privacy, failure handling and limitations.
