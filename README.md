@@ -8,7 +8,7 @@
 
 AdaptTrail is a deployed Flask application with accounts, private projects, preliminary assessments, optional weather snapshots, on-demand weather notices, low-data display preferences, assessment-linked checklists, task-linked observations, measurement comparisons, adaptation history, and explicit community publication. It uses SQLite locally and PostgreSQL for hosted storage. Discover includes six sourced external examples and three labelled fictional demonstrations. No partnerships, UN affiliation, verified impact, or worldwide originality are claimed.
 
-**Stage 5 is implemented and deployed; full sign-off is pending.** Automated and limited desktop checks passed on 21 October 2026. Mobile, screen-reader, slow-connection and print checks remain open. Stage 6's farmer pilot has not started. See the [stage 5 verification record](docs/STAGE_5.md). The [stage 1 review](docs/PLATFORM_REVIEW.md) is a historical baseline.
+**Stage 5 is implemented and deployed; full sign-off is pending.** Automated and limited desktop checks passed on 21 October 2026. Mobile, screen-reader, slow-connection and print checks remain open. Stage 6's farmer pilot has not started. See the [stage 5 verification record](docs/STAGE_5.md), including the [manual acceptance checklist](docs/STAGE_5_MANUAL_CHECKS.md). The [stage 1 review](docs/PLATFORM_REVIEW.md) is a historical baseline.
 
 ## Purpose and audience
 
@@ -73,7 +73,7 @@ python -m venv .venv
 # Linux / macOS
 source .venv/bin/activate
 # Windows PowerShell (use this instead)
-# .venv\Scripts\Activate.ps1
+# .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 flask --app app run --debug
 ```
@@ -115,7 +115,6 @@ Optional browser checks require Playwright, an installed Chromium browser and a 
 
 A code licence has not yet been selected. Contributor consent and reuse terms for community submissions must be addressed separately from the software licence.
 
-
 ## Existing drafts from before accounts
 
 The database migration preserves older drafts with no owner. They are hidden from every account and are never automatically assigned to the first person who registers. After creating your account, the owner of the local installation can stop the server and explicitly assign all unowned drafts:
@@ -125,7 +124,6 @@ flask --app app assign-legacy-drafts YOUR_USERNAME
 ```
 
 Use this only for drafts you own. It leaves already assigned drafts unchanged. Back up the SQLite file before migration or reassignment.
-
 
 ## Hosted deployment preparation
 
@@ -149,6 +147,7 @@ For exports, use Supabase's database backup/export tooling; keep exported accoun
 - [Operations guide](docs/OPERATIONS.md): readiness checks, deployment verification and recovery notes.
 - [Security notes](docs/SECURITY.md): current safeguards, operator responsibilities and known limitations.
 - [Stage 5 verification](docs/STAGE_5.md): completed checks, test commands and remaining sign-off requirements.
+- [Stage 5 manual acceptance checklist](docs/STAGE_5_MANUAL_CHECKS.md): step-by-step mobile, accessibility, low-data and print checks with evidence tracking.
 - [Guidance rules](docs/GUIDANCE_RULES.md): rule map, sources and agricultural review requirements.
 - [Weather notices](docs/WEATHER_NOTICES.md): refresh behavior, privacy, failure handling and limitations.
 - [Pilot guide](docs/PILOT.md): preparation and feedback prompts; no completed pilot is implied.
