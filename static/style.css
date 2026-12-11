@@ -77,3 +77,38 @@ html[data-low-data=true] .button:hover { transform: none; }
   h2 { font-size: 20pt; break-after: avoid; }
   a { text-decoration: underline; }
 }
+
+
+/* Stage 5 print refinements: keep report structure legible on paper. */
+@page {
+  size: auto;
+  margin: 16mm 14mm;
+}
+@media print {
+  html, body { width: auto; min-width: 0; }
+  main { overflow: visible; }
+  h1, h2, h3 { color: #000 !important; }
+  p, li, dd, dt, th, td { color: #000 !important; }
+  .notice, .next, .assessment-summary, .assessment-next,
+  .timeline-card, .task-card, .activity-panel, .factor-card {
+    break-inside: avoid;
+    border: 1px solid #999 !important;
+  }
+  .weather-table table { display: table; table-layout: auto; }
+  .weather-table thead { display: table-header-group; }
+  .weather-table tr { break-inside: avoid; }
+  .weather-table th, .weather-table td {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  img, svg { max-width: 100% !important; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+  a[href^="#"]::after, a[href^="/"]::after { content: ""; }
+  details, details[open] { display: block; }
+  summary { list-style: none; }
+  .card, .steps article { break-inside: avoid; }
+}
