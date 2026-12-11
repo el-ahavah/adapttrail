@@ -70,6 +70,8 @@ Added tests:
 - scripts/verify-stage5.cjs: public-page reflow at 320/390/768/1440px, skip focus,
   menu/Escape focus, theme toggle, no-JavaScript preferences and omitted assets.
 
+See the [browser verification runbook](STAGE_5_BROWSER_RUNBOOK.md) for Playwright setup, execution and safe evidence capture.
+
 Run with project dependencies installed and a local test database:
 ```sh
 python -m unittest discover -s tests -q
