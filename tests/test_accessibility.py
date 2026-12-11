@@ -14,6 +14,26 @@ class DataModeTests(unittest.TestCase):
         return self.client.post('/accessibility', data={
             'csrf_token': self.token, 'data_mode': mode, **extra})
 
+    def test_accessibility_settings_expose_native_group_and_help_relationships(self):
+        response = self.client.get('/accessibility')
+        self.assertEqual(response.status_code, 200)
+        page = response.get_data(as_text=True)
+        self.assertIn('<fieldset>', page)
+        self.assertIn('<legend>Choose your data use</legend>', page)
+        self.assertIn('type="radio" name="data_mode" value="standard"', page)
+        self.assertIn('type="radio" name="data_mode" value="low"', page)
+        self.assertIn('aria-describedby="data-help"', page)
+        self.assertIn('id="data-help"', page)
+        self.assertIn('name="csrf_token"', page)
+
+    def test_saved_preference_confirmation_is_announced_as_status(self):
+        response = self.choose('low')
+        self.assertEqual(response.status_code, 303)
+        saved_page = self.client.get('/accessibility?saved=1')
+        self.assertEqual(saved_page.status_code, 200)
+        self.assertIn(b'role="status"', saved_page.data)
+        self.assertIn(b'Your display preference is saved', saved_page.data)
+
     def test_standard_and_low_data_asset_requests(self):
         normal = self.client.get('/')
         self.assertIn(b'/static/app.js', normal.data)
@@ -66,7 +86,6 @@ class DataModeTests(unittest.TestCase):
             self.assertIn('Save-Data', response.vary)
 
 
-
 class AccessibleJourneyTests(unittest.TestCase):
     """Submit native forms in both display modes without executing JavaScript."""
     from test_drafts import DraftTests as _Fixture
@@ -96,7 +115,7 @@ class AccessibleJourneyTests(unittest.TestCase):
                 self.assertNotIn('<script', title)
                 self.assertNotIn('</div>', title)
                 self.assertEqual(tasks.count('src="/static/checklist.js"'), 1)
-                task_id = re.search(r'id="task-(\d+)"', tasks).group(1)
+                task_id = re.search(r'id="task-(\\d+)"', tasks).group(1)
                 self.assertEqual(self.client.post(path + '/tasks/' + task_id, data=dict(
                     csrf_token=self.token, intent='complete')).status_code, 302)
                 observed = self.client.post(path + '/progress', data=dict(
