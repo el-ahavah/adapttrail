@@ -80,6 +80,9 @@ The browser script additionally requires Playwright and an installed Chromium
 browser; GUI_BROWSER_PATH may point to an existing browser.
 
 ## Remaining manual checks before calling the stage fully validated
+Use the [Stage 5 manual acceptance checklist](STAGE_5_MANUAL_CHECKS.md) to record
+the environment, steps, result and evidence for each outstanding check.
+
 - At 320px and with 200%/400% zoom, inspect authenticated assessment, checklist,
   weather and progress screens using long project names and saved content.
 - Keyboard-test table horizontal scrolling, error focus and described counters.
@@ -97,4 +100,3 @@ Stage 5 implementation is committed and deployed. Automated, hosted and limited
 desktop validation passed; mobile and assistive-technology acceptance remain open.
 No Stage 6 work, SMS/USSD integration, offline form queue, notification delivery,
 database migration or measured-impact claims are included.
-
