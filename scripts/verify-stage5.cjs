@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 360, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 844});
       for (const route of ['/', '/discover', '/register', '/how-to-use', '/accessibility']) {
         await page.goto(base + route);
@@ -24,11 +24,19 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.skip').evaluate(el => el === document.activeElement), true);
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#main').evaluate(el => el === document.activeElement), true);
-    await page.locator('[data-nav-toggle]').click();
-    assert.equal(await page.locator('#main-navigation').isVisible(), true);
+    const menu = page.locator('[data-nav-toggle]');
+    const navigation = page.locator('#main-navigation');
+    await menu.click();
+    assert.equal(await navigation.isVisible(), true);
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#main-navigation').isVisible(), false);
-    assert.equal(await page.locator('[data-nav-toggle]').evaluate(el => el === document.activeElement), true);
+    assert.equal(await navigation.isVisible(), false);
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.equal(await menu.evaluate(el => el === document.activeElement), true);
+    await menu.press('Enter');
+    assert.equal(await navigation.isVisible(), true);
+    await menu.press('Enter');
+    assert.equal(await navigation.isVisible(), false);
     await page.locator('[data-theme-toggle]').click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     const plainContext = await browser.newContext({javaScriptEnabled: false,
@@ -54,6 +62,6 @@ const { chromium } = require('playwright');
     assert.equal(await plain.locator('.hero-art').count(), 1);
     assert.equal(await plain.locator('#main-navigation').isVisible(), true);
     assert.deepEqual(errors, []);
-    console.log('PASS: public-page reflow, skip link, menu keyboard control, low-data/no-JS preferences and omitted assets.');
+    console.log('PASS: public-page reflow at five widths, skip link, menu state/focus, theme toggle, no-JavaScript preferences and omitted assets.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
