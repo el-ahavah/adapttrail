@@ -44,7 +44,7 @@ Weather is supporting context. Forecasts are model values, not measurements at a
 
 Measurement comparisons require matching metrics/units and confirmation of comparable methods, scope and periods. Missing values are not zero, and differences do not establish that an action caused a change. No verified farmer impact, partnership or UN endorsement is claimed.
 
-Low-data mode reduces optional assets but still requires a connection. Offline saving, translations, USSD/SMS access, automatic alerts, structured evidence review, team workspaces, advanced condition filters and cost/currency tracking remain future work. Password recovery and account deletion are also not yet available.
+Low-data mode reduces optional assets but still requires a connection. Offline saving, translations, USSD/SMS access, automatic alerts, structured evidence review, team workspaces, advanced condition filters and cost/currency tracking remain future work. Self-service account deletion is available from the signed-in navigation and requires the current password plus exact username confirmation. It removes the account's private projects, assessments, related records and published stories from AdaptTrail. Password recovery is not yet available because accounts do not have verified email addresses or a configured email-delivery service.
 
 ## Relationship to the Global Goals
 
