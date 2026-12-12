@@ -26,7 +26,8 @@ These safeguards reduce risk but are not a security audit or a guarantee that th
 
 ## Known limitations
 
-- Password recovery and self-service account deletion are not currently available.
+- Self-service account deletion is available to signed-in users at the Delete account link. It requires the current password, exact username confirmation and a valid CSRF token; requests are rate-limited. Deletion removes the account's projects, linked records, standalone assessments and published stories in one database transaction. Public copies already saved or indexed outside AdaptTrail cannot be recalled.
+- Password recovery is not implemented. Accounts currently have no verified email address or configured email-delivery service, so users must retain their password; do not promise account recovery.
 - Rate-limit counters are process-local and reset when the process restarts; shared rate limiting is future work.
 - Automated tests do not replace penetration testing, dependency auditing, or hosted-configuration review.
 - Community stories are self-reported and require human review; publication is not independent verification.
