@@ -146,6 +146,7 @@ For exports, use Supabase's database backup/export tooling; keep exported accoun
 - [Feature reference](docs/FEATURES.md): detailed workflows, privacy boundaries, weather behavior and feature migrations.
 - [Operations guide](docs/OPERATIONS.md): readiness checks, deployment verification and recovery notes.
 - [Security notes](docs/SECURITY.md): current safeguards, operator responsibilities and known limitations.
+- [Account and privacy features](docs/FEATURES.md#account-deletion): account deletion behavior, data removal scope and password recovery limitations.
 - [Stage 5 verification](docs/STAGE_5.md): completed checks, test commands and remaining sign-off requirements.
 - [Stage 5 manual acceptance checklist](docs/STAGE_5_MANUAL_CHECKS.md): step-by-step mobile, accessibility, low-data and print checks with evidence tracking.
 - [Guidance rules](docs/GUIDANCE_RULES.md): rule map, sources and agricultural review requirements.
