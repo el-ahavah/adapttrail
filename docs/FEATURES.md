@@ -169,3 +169,13 @@ Stage 5 is implemented and deployed, with automated and desktop checks complete;
 mobile viewport, real-device, screen-reader and print-output validation remain
 open. See [the stage 5 verification record](STAGE_5.md) for the exact scope
 and remaining checks. Stage 6 has not started.
+
+
+
+### Account deletion
+
+Signed-in users can select **Delete account** in the main navigation. The confirmation page explains the records affected and requires the current password, the exact username, and a valid CSRF token. POST requests are rate-limited. The deletion runs in one database transaction: standalone assessments and the user's projects are deleted before the user row. Project foreign-key cascades remove linked assessments, checklists, progress observations, publications, story reports and adaptation records. The session is cleared after success. The user must sign up again to use AdaptTrail; deleted private records cannot be restored by the application.
+
+Deleting a published story removes it from AdaptTrail's public Discover collection. It cannot remove copies already saved, cached, screenshotted or indexed by third-party services. Operators must handle legally required retention and backup expiry under their own policies; restoring a backup may restore previously deleted data.
+
+Password recovery is not implemented. Usernames are the only account identifier at registration; there is no verified email address or configured email-delivery service. Do not treat account deletion as a substitute for credential recovery or promise that forgotten passwords can be reset.
