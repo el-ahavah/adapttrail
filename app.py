@@ -386,6 +386,44 @@ def delete_draft(draft_id):
     return render_template('draft_delete.html', draft=draft)
 
 
+@app.route('/account/delete', methods=['GET', 'POST'])
+@limiter.limit('3 per hour', methods=['POST'])
+def delete_account():
+    """Permanently delete the signed-in account and all account-owned records."""
+    if g.user is None:
+        return redirect(url_for('login'))
+    if request.method == 'POST':
+        check_csrf()
+        password = request.form.get('password', '')
+        confirmation = request.form.get('confirm_username', '').strip().lower()
+        connection = database()
+        try:
+            user = connection.execute(
+                'SELECT password_hash FROM users WHERE id = ?', (g.user['id'],)
+            ).fetchone()
+            if (user is None or len(password) > 128
+                    or not check_password_hash(user['password_hash'], password)):
+                return render_template('account_delete.html', error='The password is incorrect.',
+                                       username=g.user['username']), 400
+            if confirmation != g.user['username']:
+                return render_template('account_delete.html',
+                    error='Type your username exactly to confirm deletion.',
+                    username=g.user['username']), 400
+            # Keep removal atomic. Draft deletion cascades to projects, tasks,
+            # progress, publications, reports and adaptation records. Standalone
+            # assessments must also be removed explicitly by account owner.
+            with connection:
+                connection.execute('DELETE FROM assessments WHERE user_id = ?', (g.user['id'],))
+                connection.execute('DELETE FROM drafts WHERE user_id = ?', (g.user['id'],))
+                connection.execute('DELETE FROM users WHERE id = ?', (g.user['id'],))
+        finally:
+            connection.close()
+        session.clear()
+        g.user = None
+        return render_template('account_delete.html', deleted=True)
+    return render_template('account_delete.html', username=g.user['username'])
+
+
 @app.before_request
 def load_user():
     g.user = None
@@ -397,7 +435,7 @@ def load_user():
             connection.close()
         if g.user is None:
             session.clear()
-    if request.path.startswith(('/drafts', '/assess')) and g.user is None:
+    if request.path.startswith(('/drafts', '/assess', '/account')) and g.user is None:
         if request.method == 'GET' and safe_return_path(request.path):
             session['return_after_login'] = request.path
         return redirect(url_for('login'))
