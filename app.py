@@ -520,6 +520,47 @@ def verify_email():
     return render_template('auth.html', registering=False, notice='Email verified. You can now sign in.', error=None)
 
 
+@app.route('/account/email', methods=['GET', 'POST'])
+def account_email():
+    """Let an authenticated legacy account add and verify its recovery email."""
+    error = None
+    if request.method == 'POST':
+        check_csrf()
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
+        if not valid_email(email):
+            error = 'Enter a valid email address.'
+        else:
+            connection = database()
+            try:
+                user = connection.execute('SELECT password_hash FROM users WHERE id=?', (g.user['id'],)).fetchone()
+                if user is None or len(password) > 128 or not check_password_hash(user['password_hash'], password):
+                    error = 'Enter your current password to change your recovery email.'
+                else:
+                    with connection:
+                        connection.execute('UPDATE users SET email=?,email_verified=? WHERE id=?',
+                                           (email, False, g.user['id']))
+            except IntegrityErrors:
+                error = 'That email address is already associated with another account.'
+            finally:
+                connection.close()
+            if error is None:
+                try:
+                    issue_account_token(g.user['id'], 'verify_email', email)
+                    return render_template('account_email.html', email=email,
+                                           notice='Verification email sent. Verify the new address before signing out.'), 200
+                except Exception:
+                    app.logger.exception('Could not send changed-email verification')
+                    error = 'The email was saved, but the verification message could not be sent. Ask the site operator to check SMTP settings.'
+    connection = database()
+    try:
+        row = connection.execute('SELECT email,email_verified FROM users WHERE id=?', (g.user['id'],)).fetchone()
+    finally:
+        connection.close()
+    return render_template('account_email.html', email=row['email'] or '', verified=bool(row['email_verified']),
+                           error=error)
+
+
 @app.route('/account/verify-email', methods=['GET', 'POST'])
 @limiter.limit('3 per hour', methods=['POST'])
 def resend_verification():
@@ -673,7 +714,7 @@ def login():
             connection.close()
         if len(password) > 128 or user is None or not check_password_hash(user['password_hash'], password):
             error = 'Incorrect username or password.'
-        elif not user['email'] or not user['email_verified']:
+        elif user['email'] and not user['email_verified']:
             error = 'Verify your email address before signing in. You can request a new verification link below.'
         else:
             destination = session.get('return_after_login', '')
