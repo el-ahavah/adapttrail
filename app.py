@@ -428,7 +428,7 @@ def delete_account():
 
 def valid_email(value):
     return (isinstance(value, str) and len(value) <= 254
-            and re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value) is not None)
+            and re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value) is not None)
 
 
 def user_id_for_email(email):
