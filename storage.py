@@ -35,6 +35,20 @@ def connect(config):
     connection.row_factory = sqlite3.Row
     connection.execute('PRAGMA foreign_keys = ON')
     connection.execute('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL)')
+    user_columns = {row['name'] for row in connection.execute('PRAGMA table_info(users)')}
+    if 'email' not in user_columns:
+        connection.execute('ALTER TABLE users ADD COLUMN email TEXT')
+    if 'email_verified' not in user_columns:
+        connection.execute('ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0')
+    connection.execute('CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON users(email) WHERE email IS NOT NULL')
+    connection.execute("""CREATE TABLE IF NOT EXISTS account_tokens (
+        id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        email TEXT, token_hash TEXT NOT NULL UNIQUE,
+        purpose TEXT NOT NULL CHECK(purpose IN ('verify_email','password_reset')),
+        expires_at TEXT NOT NULL, used_at TEXT,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    connection.execute('CREATE INDEX IF NOT EXISTS account_tokens_user_purpose ON account_tokens(user_id,purpose,used_at)')
     connection.execute('''CREATE TABLE IF NOT EXISTS drafts (
         id INTEGER PRIMARY KEY, title TEXT NOT NULL, country TEXT NOT NULL,
         problem TEXT NOT NULL, approach TEXT NOT NULL, conditions TEXT NOT NULL,
