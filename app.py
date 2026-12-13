@@ -496,9 +496,9 @@ def find_valid_account_token(raw_token, purpose):
         connection.close()
 
 
-@app.route('/verify-email')
+@app.route('/verify-email', methods=['GET', 'POST'])
 def verify_email():
-    token = request.args.get('token', '')
+    token = request.args.get('token', '') if request.method == 'GET' else request.form.get('token', '')
     record = find_valid_account_token(token, 'verify_email')
     if record is None or record['email'] != record['current_email']:
         return render_template('auth.html', registering=False, error='This verification link is invalid or has already been used.'), 400
@@ -508,13 +508,18 @@ def verify_email():
         expires = datetime.min.replace(tzinfo=timezone.utc)
     if expires <= datetime.now(timezone.utc):
         return render_template('auth.html', registering=False, error='This verification link has expired. Request another one.'), 400
+    if request.method == 'GET':
+        return render_template('verify_email.html', token=token)
+    check_csrf()
     connection = database()
     try:
         with connection:
+            changed = connection.execute('UPDATE account_tokens SET used_at=? WHERE id=? AND used_at IS NULL',
+                (datetime.now(timezone.utc).isoformat(), record['token_id']))
+            if changed.rowcount != 1:
+                return render_template('auth.html', registering=False, error='This verification link has already been used.'), 400
             connection.execute('UPDATE users SET email_verified=? WHERE id=? AND email=?',
                                (True, record['user_id'], record['email']))
-            connection.execute('UPDATE account_tokens SET used_at=? WHERE id=? AND used_at IS NULL',
-                               (datetime.now(timezone.utc).isoformat(), record['token_id']))
     finally:
         connection.close()
     return render_template('auth.html', registering=False, notice='Email verified. You can now sign in.', error=None)
@@ -561,7 +566,7 @@ def account_email():
                            error=error)
 
 
-@app.route('/account/verify-email', methods=['GET', 'POST'])
+@app.route('/resend-verification', methods=['GET', 'POST'])
 @limiter.limit('3 per hour', methods=['POST'])
 def resend_verification():
     if request.method == 'POST':
