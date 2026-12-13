@@ -7,6 +7,7 @@ from storage import connect, IntegrityErrors
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import hmac
+import hashlib
 import re
 import json
 from documented_projects import DOCUMENTED_PROJECTS
@@ -14,10 +15,11 @@ from assessment import FIELDS, VERSION, assess
 from guidance import add_guidance
 from weather_notices import snapshot_current, parse_preferences, make_notices, notice_state, VERSION as NOTICE_VERSION
 from weather import search_locations, forecast, planning_notes, WeatherUnavailable
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from decimal import Decimal, InvalidOperation
 import click
 from werkzeug.security import generate_password_hash, check_password_hash
+from account_email import send_account_email
 
 app = Flask(__name__)
 production = os.environ.get('APP_ENV') == 'production'
@@ -424,6 +426,180 @@ def delete_account():
     return render_template('account_delete.html', username=g.user['username'])
 
 
+def valid_email(value):
+    return (isinstance(value, str) and len(value) <= 254
+            and re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value) is not None)
+
+
+def user_id_for_email(email):
+    connection = database()
+    try:
+        row = connection.execute('SELECT id FROM users WHERE email=?', (email,)).fetchone()
+        if row is None:
+            raise RuntimeError('New account was not found after registration.')
+        return row['id']
+    finally:
+        connection.close()
+
+
+def issue_account_token(user_id, purpose, email=None):
+    """Create a one-time token, store only its SHA-256 digest, then email it."""
+    if purpose not in {'verify_email', 'password_reset'}:
+        raise ValueError('Unsupported account token purpose.')
+    raw_token = secrets.token_urlsafe(32)
+    digest = hashlib.sha256(raw_token.encode()).hexdigest()
+    now = datetime.now(timezone.utc)
+    expires = (now + (timedelta(hours=24) if purpose == 'verify_email' else timedelta(minutes=30))).isoformat()
+    connection = database()
+    try:
+        with connection:
+            connection.execute("UPDATE account_tokens SET used_at=? WHERE user_id=? AND purpose=? AND used_at IS NULL",
+                               (now.isoformat(), user_id, purpose))
+            connection.execute('INSERT INTO account_tokens (user_id,email,token_hash,purpose,expires_at) VALUES (?,?,?,?,?)',
+                               (user_id, email, digest, purpose, expires))
+    finally:
+        connection.close()
+    base_url = os.environ.get('APP_BASE_URL', '').rstrip('/')
+    if not base_url.startswith('https://') and not (not production and base_url.startswith('http://127.0.0.1')):
+        raise RuntimeError('Set APP_BASE_URL to the canonical HTTPS application URL.')
+    endpoint = 'verify_email' if purpose == 'verify_email' else 'reset_password'
+    link = base_url + url_for(endpoint, token=raw_token)
+    if purpose == 'verify_email':
+        subject = 'Verify your AdaptTrail email address'
+        body = f'Use this link to verify your AdaptTrail email address. It expires in 24 hours.\n\n{link}\n\nIf you did not create this account, you can ignore this email.'
+    else:
+        subject = 'Reset your AdaptTrail password'
+        body = f'Use this link to reset your AdaptTrail password. It expires in 30 minutes and can be used once.\n\n{link}\n\nIf you did not request this, you can ignore this email.'
+    send_account_email(email if purpose == 'verify_email' else account_email_for_user(user_id), subject, body)
+
+
+def account_email_for_user(user_id):
+    connection = database()
+    try:
+        row = connection.execute('SELECT email FROM users WHERE id=? AND email_verified=?', (user_id, True)).fetchone()
+        return row['email'] if row else None
+    finally:
+        connection.close()
+
+
+def find_valid_account_token(raw_token, purpose):
+    if not raw_token or len(raw_token) > 200:
+        return None
+    digest = hashlib.sha256(raw_token.encode()).hexdigest()
+    connection = database()
+    try:
+        return connection.execute('''SELECT t.id AS token_id,t.user_id,t.email,t.expires_at,u.email AS current_email
+            FROM account_tokens t JOIN users u ON u.id=t.user_id
+            WHERE t.token_hash=? AND t.purpose=? AND t.used_at IS NULL''',
+            (digest, purpose)).fetchone()
+    finally:
+        connection.close()
+
+
+@app.route('/verify-email')
+def verify_email():
+    token = request.args.get('token', '')
+    record = find_valid_account_token(token, 'verify_email')
+    if record is None or record['email'] != record['current_email']:
+        return render_template('auth.html', registering=False, error='This verification link is invalid or has already been used.'), 400
+    try:
+        expires = datetime.fromisoformat(record['expires_at'])
+    except (TypeError, ValueError):
+        expires = datetime.min.replace(tzinfo=timezone.utc)
+    if expires <= datetime.now(timezone.utc):
+        return render_template('auth.html', registering=False, error='This verification link has expired. Request another one.'), 400
+    connection = database()
+    try:
+        with connection:
+            connection.execute('UPDATE users SET email_verified=? WHERE id=? AND email=?',
+                               (True, record['user_id'], record['email']))
+            connection.execute('UPDATE account_tokens SET used_at=? WHERE id=? AND used_at IS NULL',
+                               (datetime.now(timezone.utc).isoformat(), record['token_id']))
+    finally:
+        connection.close()
+    return render_template('auth.html', registering=False, notice='Email verified. You can now sign in.', error=None)
+
+
+@app.route('/account/verify-email', methods=['GET', 'POST'])
+@limiter.limit('3 per hour', methods=['POST'])
+def resend_verification():
+    if request.method == 'POST':
+        check_csrf()
+        email = request.form.get('email', '').strip().lower()
+        connection = database()
+        try:
+            user = connection.execute('SELECT id,email_verified FROM users WHERE email=?', (email,)).fetchone()
+        finally:
+            connection.close()
+        if user and not user['email_verified']:
+            try:
+                issue_account_token(user['id'], 'verify_email', email)
+            except Exception:
+                app.logger.exception('Could not resend account verification email')
+        return render_template('auth.html', registering=False,
+                               notice='If that address belongs to an unverified account, a verification email has been sent.',
+                               error=None)
+    return render_template('account_email_link.html', purpose='verify')
+
+
+@app.route('/forgot-password', methods=['GET', 'POST'])
+@limiter.limit('5 per hour', methods=['POST'])
+def forgot_password():
+    if request.method == 'POST':
+        check_csrf()
+        email = request.form.get('email', '').strip().lower()
+        connection = database()
+        try:
+            user = connection.execute('SELECT id FROM users WHERE email=? AND email_verified=?', (email, True)).fetchone()
+        finally:
+            connection.close()
+        if user:
+            try:
+                issue_account_token(user['id'], 'password_reset')
+            except Exception:
+                app.logger.exception('Could not send password reset email')
+        return render_template('auth.html', registering=False,
+                               notice='If that address belongs to a verified account, a password reset email has been sent.',
+                               error=None)
+    return render_template('account_email_link.html', purpose='reset')
+
+
+@app.route('/reset-password', methods=['GET', 'POST'])
+@limiter.limit('5 per hour', methods=['POST'])
+def reset_password():
+    token = request.args.get('token', '') if request.method == 'GET' else request.form.get('token', '')
+    record = find_valid_account_token(token, 'password_reset')
+    if record is None or record['current_email'] is None:
+        return render_template('auth.html', registering=False, error='This password reset link is invalid or has already been used.'), 400
+    try:
+        expires = datetime.fromisoformat(record['expires_at'])
+    except (TypeError, ValueError):
+        expires = datetime.min.replace(tzinfo=timezone.utc)
+    if expires <= datetime.now(timezone.utc):
+        return render_template('auth.html', registering=False, error='This password reset link has expired. Request another one.'), 400
+    if request.method == 'POST':
+        check_csrf()
+        password = request.form.get('password', '')
+        confirmation = request.form.get('confirmation', '')
+        if not 8 <= len(password) <= 128 or password != confirmation:
+            return render_template('password_reset.html', token=token, error='Use a matching password of 8–128 characters.'), 400
+        connection = database()
+        try:
+            with connection:
+                changed = connection.execute('UPDATE account_tokens SET used_at=? WHERE id=? AND used_at IS NULL',
+                    (datetime.now(timezone.utc).isoformat(), record['token_id']))
+                if changed.rowcount != 1:
+                    return render_template('auth.html', registering=False, error='This password reset link has already been used.'), 400
+                connection.execute('UPDATE users SET password_hash=? WHERE id=?',
+                    (generate_password_hash(password), record['user_id']))
+                connection.execute("UPDATE account_tokens SET used_at=? WHERE user_id=? AND purpose='password_reset' AND used_at IS NULL",
+                    (datetime.now(timezone.utc).isoformat(), record['user_id']))
+        finally:
+            connection.close()
+        return render_template('auth.html', registering=False, notice='Your password has been reset. Sign in with your new password.', error=None)
+    return render_template('password_reset.html', token=token, error=None)
+
+
 @app.before_request
 def load_user():
     g.user = None
@@ -449,8 +625,11 @@ def register():
         check_csrf()
         username = request.form.get('username', '').strip().lower()
         password = request.form.get('password', '')
+        email = request.form.get('email', '').strip().lower()
         if not re.fullmatch(r'[a-z0-9_]{3,30}', username):
             error = 'Use 3–30 letters, numbers, or underscores for your username.'
+        elif not valid_email(email):
+            error = 'Enter a valid email address.'
         elif not 8 <= len(password) <= 128:
             error = 'Use a password between 8 and 128 characters.'
         elif password != request.form.get('confirmation', ''):
@@ -460,13 +639,22 @@ def register():
             connection = database()
             try:
                 with connection:
-                    connection.execute('INSERT INTO users (username,password_hash) VALUES (?,?)', (username, password_hash))
+                    connection.execute('INSERT INTO users (username,password_hash,email,email_verified) VALUES (?,?,?,?)',
+                                       (username, password_hash, email, False))
             except IntegrityErrors:
-                error = 'That username is unavailable.'
+                error = 'That username or email address is already in use.'
             finally:
                 connection.close()
             if error is None:
-                return redirect(url_for('login'))
+                try:
+                    issue_account_token(user_id_for_email(email), 'verify_email', email)
+                    return render_template('auth.html', registering=True, error=None, username=username,
+                                           notice='Your account was created. Check your email for a verification link before signing in.',
+                                           verification_sent=True), 201
+                except Exception:
+                    app.logger.exception('Could not send account verification email')
+                    return render_template('auth.html', registering=True, error='Your account was created, but the verification email could not be sent. Use Resend verification from the sign-in page or contact the site operator.',
+                                           username=username), 503
     return render_template('auth.html', registering=True, error=error, username=username), (400 if error else 200)
 
 
@@ -485,6 +673,8 @@ def login():
             connection.close()
         if len(password) > 128 or user is None or not check_password_hash(user['password_hash'], password):
             error = 'Incorrect username or password.'
+        elif not user['email'] or not user['email_verified']:
+            error = 'Verify your email address before signing in. You can request a new verification link below.'
         else:
             destination = session.get('return_after_login', '')
             session.clear()
