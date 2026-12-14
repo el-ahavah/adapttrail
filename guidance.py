@@ -82,6 +82,24 @@ def add_guidance(approach, values, result):
             'Choose a metric, unit, repeatable method and measurement period; record a baseline before making changes.',
             'Consistent records help describe differences. They do not establish that a particular action caused the change.', ['measurement'])
 
+    if approach == 'garden-mulch':
+        add('soil-condition-baseline', 'Record the soil condition before making changes',
+            'Choose a small, repeatable observation area. Record visible soil cover, surface crusting, exposed roots, standing water and any visible erosion; repeat observations after rain and during the growing season.',
+            'A baseline helps you notice changes over time. These visual observations do not measure nutrient levels, soil organic matter or soil structure.',
+            ['soil', 'drainage'])
+        add('soil-test-before-amendments', 'Check soil fertility before adding inputs',
+            'If you are considering fertiliser, lime, manure or another soil amendment, ask a local extension service or soil laboratory whether a soil test is appropriate. Follow locally recommended rates only after interpreting the result.',
+            'Soil type alone cannot reveal nutrient deficiencies or the correct amendment. Unnecessary or excessive inputs can waste money and harm soil and water.',
+            ['soil', 'budget'], priority='Check first')
+        add('erosion-observation', 'Look for signs of soil erosion',
+            'After rainfall, inspect the plot for runoff paths, rills, exposed roots or soil collecting at the lower edge. Record where they occur and discuss suitable erosion-control options with a local agricultural adviser.',
+            'Visible erosion can indicate soil loss, but this observation does not quantify the loss or identify its cause.',
+            ['soil', 'drainage'])
+        if values.get('soil') == 'unknown':
+            gaps.append('Soil type is unknown; identify it locally before selecting soil amendments or changing management.')
+        if values.get('drainage') == 'unknown':
+            gaps.append('Drainage has not been assessed; observe the plot after rainfall before changing watering or soil-cover practices.')
+
     weather = result.get('weather')
     if weather:
         rain = any(day['precipitation'] > 0 for day in weather['days'][1:])
