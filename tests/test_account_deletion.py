@@ -1,5 +1,7 @@
 import tempfile
 import unittest
+from unittest.mock import patch
+import re
 from pathlib import Path
 
 from app import app, database
@@ -14,9 +16,12 @@ class AccountDeletionTests(unittest.TestCase):
         self.client.get('/register')
         with self.client.session_transaction() as session:
             token = session['csrf_token']
-        self.client.post('/register', data=dict(
-            csrf_token=token, username='alice', password='long-password-123',
-            confirmation='long-password-123'))
+        with patch('app.send_account_email') as mailer, patch.dict('os.environ', {'APP_BASE_URL':'https://adapttrail.example'}):
+            self.client.post('/register', data=dict(
+                csrf_token=token, username='alice', email='alice@example.com', password='long-password-123',
+                confirmation='long-password-123'))
+            link = re.search(r'token=([^& ]+)', mailer.call_args.args[2]).group(1)
+            self.client.post('/verify-email', data=dict(csrf_token=token, token=link))
         self.client.post('/login', data=dict(
             csrf_token=token, username='alice', password='long-password-123'))
         self.client.get('/drafts/new')
