@@ -49,6 +49,29 @@ class GuidanceRulesTests(unittest.TestCase):
         self.assertIn('budget-plan', [c['rule'] for c in cards])
         self.assertNotIn('sandy-observation', [c['rule'] for c in generate()['guidance']['cards']])
 
+    def test_soil_health_prompts_are_general_and_do_not_diagnose_fertility(self):
+        result = generate(soil='sandy', drainage='unknown', crop='tomato')
+        cards = result['guidance']['cards']
+        rules = [card['rule'] for card in cards]
+        self.assertIn('soil-condition-baseline', rules)
+        self.assertIn('soil-test-before-amendments', rules)
+        self.assertIn('erosion-observation', rules)
+        fertility = next(card for card in cards if card['rule'] == 'soil-test-before-amendments')
+        self.assertIn('soil laboratory', fertility['action'])
+        self.assertIn('cannot reveal nutrient deficiencies', fertility['why'])
+        self.assertNotIn('fertiliser rate', fertility['action'].lower())
+        self.assertTrue(any('Drainage has not been assessed' in gap for gap in result['guidance']['gaps']))
+        for card in cards:
+            self.assertLessEqual(len(card['action']), 240)
+            self.assertEqual(result['checks'][card['check_index']], card['action'])
+
+    def test_soil_health_prompts_only_appear_for_soil_cover(self):
+        for approach in ['rainwater', 'water-log']:
+            rules = [card['rule'] for card in generate(approach)['guidance']['cards']]
+            self.assertNotIn('soil-condition-baseline', rules)
+            self.assertNotIn('soil-test-before-amendments', rules)
+            self.assertNotIn('erosion-observation', rules)
+
     def test_weather_optional_no_drought_or_forecast_inference(self):
         snapshot = dict(location=dict(label='Test town'), retrieved_at='2026-10-19T12:00:00Z',
                         days=[dict(date=f'2026-10-{i}',precipitation=0) for i in range(18,22)])
