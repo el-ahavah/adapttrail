@@ -23,9 +23,18 @@ Growth choices now include vegetative, flowering, grain filling and ripening, al
 | budget-plan | Low budget | Identify setup and upkeep costs | AdaptTrail planning logic |
 | upkeep-plan | Maintenance unavailable | Arrange support before starting | AdaptTrail planning logic |
 | measurement-plan | Water monitoring | Plan comparable baseline records | AdaptTrail recordkeeping logic |
+| soil-condition-baseline | Soil cover | Record visible soil-cover, crusting, runoff and erosion observations over time | AdaptTrail observation prompt; not a soil test |
+| soil-test-before-amendments | Soil cover | Seek soil-laboratory or extension advice before applying fertiliser, lime, manure or other amendments | AdaptTrail precaution; no nutrient diagnosis or application rate |
+| erosion-observation | Soil cover | Observe runoff paths, rills, exposed roots and deposited soil after rain | AdaptTrail observation prompt; local assessment required |
 | weather-context | Successfully saved weather snapshot | Check site conditions using forecast context | Saved Open-Meteo data + AdaptTrail planning logic |
 
 Check-first constraints appear before general planning steps. Low water availability does not override reported poor drainage. Unknown values never become favourable conditions. Forecast rain does not cancel soil checks; three dry forecast days do not diagnose drought. Missing weather generates an explicit limitation while preserving other suggestions.
+
+## Soil health and fertility boundaries
+
+The soil-cover pathway now adds three general planning prompts: a repeatable visual baseline, observation for possible erosion after rainfall, and a soil-test/extension-service check before applying fertiliser, lime, manure or other amendments. These prompts do not diagnose nutrient deficiencies, organic-matter levels, soil structure or erosion severity. Soil texture and visual appearance are not substitutes for a laboratory result. AdaptTrail does not calculate amendment types, application rates or treatment schedules. Local extension guidance and site-specific assessment remain necessary.
+
+These additions use only the existing structured soil and drainage answers as context. They do not infer pH, nutrient status, salinity, compaction or organic matter, because the current assessment does not collect verified measurements for those properties.
 
 ## Sources and review status
 
