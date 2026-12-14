@@ -719,8 +719,6 @@ def login():
             connection.close()
         if len(password) > 128 or user is None or not check_password_hash(user['password_hash'], password):
             error = 'Incorrect username or password.'
-        elif user['email'] and not user['email_verified']:
-            error = 'Verify your email address before signing in. You can request a new verification link below.'
         else:
             destination = session.get('return_after_login', '')
             session.clear()
