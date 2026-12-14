@@ -1,6 +1,6 @@
 """Explained planning prompts. Source-informed, not agronomist-validated advice."""
 VERSION = 'planning-1'
-CHECKED = '2026-10-19'
+CHECKED = '2026-12-14'
 SOURCES = {
     'soil': dict(title='FAO: Soil and water', url='https://www.fao.org/4/r4082e/r4082e03.htm', scope='General soil-water principles; site measurements are still needed.'),
     'maize': dict(title='FAO: Water shortages and crop growth stages', url='https://www.fao.org/4/t7202e/t7202e05.htm', scope='General irrigation guidance; not a locally validated maize schedule.'),
