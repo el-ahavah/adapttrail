@@ -5,6 +5,7 @@ SOURCES = {
     'soil': dict(title='FAO: Soil and water', url='https://www.fao.org/4/r4082e/r4082e03.htm', scope='General soil-water principles; site measurements are still needed.'),
     'maize': dict(title='FAO: Water shortages and crop growth stages', url='https://www.fao.org/4/t7202e/t7202e05.htm', scope='General irrigation guidance; not a locally validated maize schedule.'),
     'rainwater': dict(title='CDC: Collecting rainwater and your health', url='https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html', scope='General water-quality guidance from the US; check local requirements.'),
+    'flood': dict(title='UNDRR: Words into Action — Multi-hazard early warning systems', url='https://www.undrr.org/words-into-action/guide-multi-hazard-early-warning', scope='General people-centred risk knowledge, warning communication and preparedness; local flood warnings and plans take precedence.'),
 }
 
 
@@ -82,6 +83,24 @@ def add_guidance(approach, values, result):
             'Choose a metric, unit, repeatable method and measurement period; record a baseline before making changes.',
             'Consistent records help describe differences. They do not establish that a particular action caused the change.', ['measurement'])
 
+    if approach in {'garden-mulch', 'rainwater'}:
+        add('flood-exposure-observation', 'Record local signs of flood exposure',
+            'After heavy rain, from a safe place, record where water collects or flows and ask neighbours about past flooding. Do not enter floodwater to inspect a site.',
+            'Local observations can help describe exposure, but they do not calculate flood probability, depth or a safe building or field level.',
+            ['drainage', 'climate'], 'flood')
+        add('flood-warning-action-plan', 'Agree what to do when a flood warning is issued',
+            'Identify trusted official local warning sources, who will share alerts and the actions people should take. Agree a safe place and route with local authorities or community responders.',
+            'Warnings only help when people receive and understand them and have agreed actions. AdaptTrail does not issue official flood alerts or verify evacuation routes.',
+            ['climate', 'maintenance'], 'flood', 'Check first')
+        add('flood-protect-assets', 'Protect farm and water-system assets',
+            'Before a locally issued flood warning, move seeds, tools, records and stored inputs to a secure raised location; keep fuels and chemicals contained and away from runoff.',
+            'Floodwater can damage supplies and spread hazardous materials. The safest storage location depends on the site and must not obstruct access or evacuation.',
+            ['budget', 'maintenance'], 'flood')
+        add('flood-drainage-neighbour-check', 'Review drainage without shifting risk',
+            'Ask a local authority or drainage adviser how to keep existing drains and outlets functioning safely. Do not block channels or divert runoff onto neighbouring land.',
+            'Poorly planned drainage changes can transfer water and risk to other people. This prompt is not an engineering design or drainage-capacity assessment.',
+            ['drainage'], 'flood')
+
     if approach == 'garden-mulch':
         add('drought-water-inventory', 'Review water sources before dry periods',
             'List each water source, its reliability across the season, storage available and other users who depend on it. Recheck the list as conditions change.',
@@ -131,6 +150,8 @@ def add_guidance(approach, values, result):
         gaps.append('No weather snapshot: no weather-based suggestion was generated.')
     if approach == 'garden-mulch':
         gaps.append('Current soil moisture is not measured by this platform.')
+    if approach in {'garden-mulch', 'rainwater'}:
+        gaps.append('Flood exposure, site elevation and drainage capacity are not measured by this platform; seek local risk information.')
     cards.sort(key=lambda card: card['priority'] != 'Check first')
     for card in cards:
         card['check_index'] = len(result['checks'])
