@@ -27,11 +27,21 @@ Growth choices now include vegetative, flowering, grain filling and ripening, al
 | drought-water-inventory | Soil cover | List water sources, seasonal reliability, storage and competing users | AdaptTrail preparedness prompt; no supply measurement |
 | drought-stress-monitoring | Soil cover | Record repeated visible crop changes alongside rain and soil-moisture observations | AdaptTrail observation prompt; not a drought diagnosis |
 | drought-contingency-plan | Soil cover | Discuss crop/stage priorities and backup sources with a local adviser before shortages | AdaptTrail planning prompt; no irrigation prescription |
+| flood-exposure-observation | Soil cover or rainwater | Record safe observations of water accumulation/flow and local flood history | UNDRR risk-awareness principles; not a flood-risk calculation |
+| flood-warning-action-plan | Soil cover or rainwater | Identify official warning sources, alert-sharing roles and locally agreed safe actions | UNDRR people-centred warning/preparedness principles; not an official alert |
+| flood-protect-assets | Soil cover or rainwater | Move vulnerable supplies and records to a secure location before a warning; contain hazardous materials | AdaptTrail preparedness prompt |
+| flood-drainage-neighbour-check | Soil cover or rainwater | Seek local advice on maintaining drainage without shifting runoff risk | AdaptTrail precaution; not an engineering design |
 | soil-test-before-amendments | Soil cover | Seek soil-laboratory or extension advice before applying fertiliser, lime, manure or other amendments | AdaptTrail precaution; no nutrient diagnosis or application rate |
 | erosion-observation | Soil cover | Observe runoff paths, rills, exposed roots and deposited soil after rain | AdaptTrail observation prompt; local assessment required |
 | weather-context | Successfully saved weather snapshot | Check site conditions using forecast context | Saved Open-Meteo data + AdaptTrail planning logic |
 
 Check-first constraints appear before general planning steps. Low water availability does not override reported poor drainage. Unknown values never become favourable conditions. Forecast rain does not cancel soil checks; three dry forecast days do not diagnose drought. Missing weather generates an explicit limitation while preserving other suggestions.
+
+## Flood-risk and flood-management boundaries
+
+The soil-cover and rainwater pathways now add four preparedness prompts: observe local water accumulation and past flood experience from a safe place; identify official local warning sources and agree how alerts will be shared; protect vulnerable farm supplies and records before a warning; and seek local drainage advice without diverting runoff onto neighbouring land.
+
+AdaptTrail does not calculate flood probability, flood depth, site elevation, drainage capacity or safe evacuation routes. It does not issue or verify official warnings. Never enter floodwater to inspect a site, and follow local emergency services and authorities for warnings, evacuation and return decisions. Asset-protection steps must never delay evacuation or put people at risk. Floodwater may contaminate water sources and supplies; any water-quality or crop-safety decisions require appropriate local public-health and agricultural guidance.
 
 ## Drought preparedness boundaries
 
