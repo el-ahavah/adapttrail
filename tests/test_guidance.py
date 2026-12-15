@@ -72,6 +72,30 @@ class GuidanceRulesTests(unittest.TestCase):
             self.assertNotIn('soil-test-before-amendments', rules)
             self.assertNotIn('erosion-observation', rules)
 
+    def test_drought_preparedness_prompts_are_practical_and_non_predictive(self):
+        result = generate(climate='dry', crop='maize', growth='flowering', water='low')
+        cards = result['guidance']['cards']
+        rules = [card['rule'] for card in cards]
+        self.assertIn('drought-water-inventory', rules)
+        self.assertIn('drought-stress-monitoring', rules)
+        self.assertIn('drought-contingency-plan', rules)
+        for card in cards:
+            self.assertLessEqual(len(card['action']), 240)
+            self.assertEqual(result['checks'][card['check_index']], card['action'])
+        inventory = next(card for card in cards if card['rule'] == 'drought-water-inventory')
+        self.assertIn('does not measure supply', inventory['why'])
+        stress = next(card for card in cards if card['rule'] == 'drought-stress-monitoring')
+        self.assertIn('do not confirm drought', stress['why'])
+        plan = next(card for card in cards if card['rule'] == 'drought-contingency-plan')
+        self.assertIn('does not prescribe irrigation amounts', plan['why'])
+
+    def test_drought_prompts_are_limited_to_soil_cover_pathway(self):
+        for approach in ['rainwater', 'water-log']:
+            rules = [card['rule'] for card in generate(approach, climate='dry', water='low')['guidance']['cards']]
+            self.assertNotIn('drought-water-inventory', rules)
+            self.assertNotIn('drought-stress-monitoring', rules)
+            self.assertNotIn('drought-contingency-plan', rules)
+
     def test_weather_optional_no_drought_or_forecast_inference(self):
         snapshot = dict(location=dict(label='Test town'), retrieved_at='2026-10-19T12:00:00Z',
                         days=[dict(date=f'2026-10-{i}',precipitation=0) for i in range(18,22)])
