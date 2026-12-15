@@ -118,6 +118,35 @@ class GuidanceRulesTests(unittest.TestCase):
         rules = [card['rule'] for card in generate('water-log', climate='wet')['guidance']['cards']]
         self.assertFalse(any(rule.startswith('flood-') for rule in rules))
 
+    def test_crop_selection_prompts_cover_named_and_unknown_crop_without_scoring(self):
+        result = generate('garden-mulch', crop='tomato', climate='seasonal', soil='loam', drainage='good', water='medium', country='Nigeria', region='Benue')
+        cards = result['guidance']['cards']
+        rules = [card['rule'] for card in cards]
+        self.assertIn('crop-variety-local-check', rules)
+        self.assertIn('crop-season-fit', rules)
+        self.assertIn('crop-site-requirements', rules)
+        self.assertFalse(result['guidance']['maize'])
+        self.assertNotIn('suitability_score', result['guidance'])
+        for card in cards:
+            self.assertLessEqual(len(card['action']), 240)
+            self.assertEqual(result['checks'][card['check_index']], card['action'])
+        variety = next(card for card in cards if card['rule'] == 'crop-variety-local-check')
+        self.assertIn('seed quality', variety['why'])
+        site = next(card for card in cards if card['rule'] == 'crop-site-requirements')
+        self.assertIn('does not assess soil depth', site['why'])
+
+        unknown = generate('garden-mulch', crop='', country='Nigeria', region='Benue')
+        unknown_rules = [card['rule'] for card in unknown['guidance']['cards']]
+        self.assertIn('crop-identification-first', unknown_rules)
+        self.assertNotIn('crop-variety-local-check', unknown_rules)
+
+    def test_crop_selection_prompts_are_not_limited_to_one_approach(self):
+        for approach in ['garden-mulch', 'rainwater', 'water-log']:
+            rules = [card['rule'] for card in generate(approach, crop='beans')['guidance']['cards']]
+            self.assertIn('crop-variety-local-check', rules)
+            self.assertIn('crop-season-fit', rules)
+            self.assertIn('crop-site-requirements', rules)
+
     def test_weather_optional_no_drought_or_forecast_inference(self):
         snapshot = dict(location=dict(label='Test town'), retrieved_at='2026-10-19T12:00:00Z',
                         days=[dict(date=f'2026-10-{i}',precipitation=0) for i in range(18,22)])
