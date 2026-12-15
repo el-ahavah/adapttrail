@@ -24,11 +24,20 @@ Growth choices now include vegetative, flowering, grain filling and ripening, al
 | upkeep-plan | Maintenance unavailable | Arrange support before starting | AdaptTrail planning logic |
 | measurement-plan | Water monitoring | Plan comparable baseline records | AdaptTrail recordkeeping logic |
 | soil-condition-baseline | Soil cover | Record visible soil-cover, crusting, runoff and erosion observations over time | AdaptTrail observation prompt; not a soil test |
+| drought-water-inventory | Soil cover | List water sources, seasonal reliability, storage and competing users | AdaptTrail preparedness prompt; no supply measurement |
+| drought-stress-monitoring | Soil cover | Record repeated visible crop changes alongside rain and soil-moisture observations | AdaptTrail observation prompt; not a drought diagnosis |
+| drought-contingency-plan | Soil cover | Discuss crop/stage priorities and backup sources with a local adviser before shortages | AdaptTrail planning prompt; no irrigation prescription |
 | soil-test-before-amendments | Soil cover | Seek soil-laboratory or extension advice before applying fertiliser, lime, manure or other amendments | AdaptTrail precaution; no nutrient diagnosis or application rate |
 | erosion-observation | Soil cover | Observe runoff paths, rills, exposed roots and deposited soil after rain | AdaptTrail observation prompt; local assessment required |
 | weather-context | Successfully saved weather snapshot | Check site conditions using forecast context | Saved Open-Meteo data + AdaptTrail planning logic |
 
 Check-first constraints appear before general planning steps. Low water availability does not override reported poor drainage. Unknown values never become favourable conditions. Forecast rain does not cancel soil checks; three dry forecast days do not diagnose drought. Missing weather generates an explicit limitation while preserving other suggestions.
+
+## Drought preparedness boundaries
+
+The soil-cover pathway now adds three preparedness prompts: inventory water sources and their seasonal reliability; keep repeatable observations of visible crop stress alongside rainfall and soil-moisture notes; and discuss crop and growth-stage priorities plus backup sources with a local agricultural adviser before a shortage occurs.
+
+These prompts do not measure water supply, forecast drought, diagnose crop stress, determine crop-specific water requirements or prescribe irrigation quantities. Wilting and leaf rolling can have causes other than drought. A saved short-range weather forecast is context only and must not be treated as a seasonal drought outlook. Local water access, competing uses, crop needs and regional advice remain essential.
 
 ## Soil health and fertility boundaries
 
