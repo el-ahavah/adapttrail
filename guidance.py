@@ -83,6 +83,18 @@ def add_guidance(approach, values, result):
             'Consistent records help describe differences. They do not establish that a particular action caused the change.', ['measurement'])
 
     if approach == 'garden-mulch':
+        add('drought-water-inventory', 'Review water sources before dry periods',
+            'List each water source, its reliability across the season, storage available and other users who depend on it. Recheck the list as conditions change.',
+            'A source that is available now may become unreliable during a dry period. This inventory does not measure supply or predict when a source will run short.',
+            ['water', 'climate', 'budget'])
+        add('drought-stress-monitoring', 'Keep a simple crop-stress record',
+            'At a consistent time, record visible changes such as leaf rolling, wilting or poor recovery, alongside recent rain and soil-moisture observations.',
+            'Repeated observations can help you notice changes early. These signs alone do not confirm drought or identify its cause.',
+            ['crop', 'growth', 'water'])
+        add('drought-contingency-plan', 'Agree on a dry-period response plan',
+            'Discuss with a local agricultural adviser which plots, crops and growth stages need attention first, and identify practical backup water options before a shortage occurs.',
+            'Priorities depend on the crop, growth stage, available supply and local conditions. This prompt does not prescribe irrigation amounts or guarantee crop protection.',
+            ['crop', 'growth', 'water', 'budget'])
         add('soil-condition-baseline', 'Record the soil condition before making changes',
             'Choose a small, repeatable observation area. Record visible soil cover, surface crusting, exposed roots, standing water and any visible erosion; repeat observations after rain and during the growing season.',
             'A baseline helps you notice changes over time. These visual observations do not measure nutrient levels, soil organic matter or soil structure.',
