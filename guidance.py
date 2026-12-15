@@ -6,6 +6,8 @@ SOURCES = {
     'maize': dict(title='FAO: Water shortages and crop growth stages', url='https://www.fao.org/4/t7202e/t7202e05.htm', scope='General irrigation guidance; not a locally validated maize schedule.'),
     'rainwater': dict(title='CDC: Collecting rainwater and your health', url='https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html', scope='General water-quality guidance from the US; check local requirements.'),
     'flood': dict(title='UNDRR: Words into Action — Multi-hazard early warning systems', url='https://www.undrr.org/words-into-action/guide-multi-hazard-early-warning', scope='General people-centred risk knowledge, warning communication and preparedness; local flood warnings and plans take precedence.'),
+    'crop': dict(title='FAO: Agro-ecological zoning and land evaluation', url='https://www.fao.org/geospatial/our-focus/agro-ecological-zoning---land-evaluation/', scope='Explains matching crop requirements with climate, soil and site constraints; AdaptTrail does not run an FAO suitability model.'),
+    'crop-water': dict(title='FAO: Crop water needs', url='https://www.fao.org/4/s2022e/s2022e07.htm', scope='Growing-period duration varies by crop, variety, climate and planting date; local data should take precedence.'),
 }
 
 
@@ -22,6 +24,26 @@ def add_guidance(approach, values, result):
         cards.append(dict(rule=rule, title=title, action=action, why=why, factors=basis,
                           priority=priority, source=(SOURCES[source] | {'checked': CHECKED}) if source else None,
                           basis_kind='Source-informed AdaptTrail suggestion' if source else 'AdaptTrail planning suggestion'))
+
+    # Crop-selection prompts are shared across approaches, but never rank or approve a crop.
+    if crop:
+        add('crop-variety-local-check', 'Verify the crop and variety locally',
+            'Ask a local extension adviser or trusted seed supplier whether this crop and variety are recommended for your area, including known pest and disease pressures.',
+            'A crop name and broad region do not establish variety performance, seed quality or resistance to local pests and diseases.',
+            ['crop', 'country', 'region'], 'crop')
+    else:
+        add('crop-identification-first', 'Identify the crop you are considering',
+            'Record the intended crop and, if known, its variety before comparing local growing-season, soil and water requirements.',
+            'Without a crop and variety, crop-specific requirements cannot be checked. This assessment does not suggest or rank crops.',
+            ['country', 'region'])
+    add('crop-season-fit', 'Compare crop duration with the local growing season',
+        'Check the locally reported planting window and expected crop duration with an extension adviser; confirm the crop can mature within the available growing period.',
+        'Growing duration varies with crop, variety, climate and planting date. A broad climate label or short weather forecast cannot confirm a suitable planting window.',
+        ['crop', 'climate', 'country', 'region'], 'crop-water')
+    add('crop-site-requirements', 'Compare crop needs with site conditions',
+        'Ask a local adviser to compare the crop requirements with your soil, drainage, water reliability and any known flooding or erosion constraints before planting.',
+        'Soil texture and self-reported water availability are incomplete site measurements. This platform does not assess soil depth, pH, nutrients, salinity, slope or flood level.',
+        ['crop', 'soil', 'drainage', 'water'], 'crop', 'Check first')
 
     if approach == 'garden-mulch':
         if values.get('drainage') == 'poor':
