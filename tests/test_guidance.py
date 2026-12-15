@@ -96,6 +96,28 @@ class GuidanceRulesTests(unittest.TestCase):
             self.assertNotIn('drought-stress-monitoring', rules)
             self.assertNotIn('drought-contingency-plan', rules)
 
+    def test_flood_preparedness_prompts_are_present_and_cautious(self):
+        for approach in ['garden-mulch', 'rainwater']:
+            result = generate(approach, drainage='poor', climate='wet', budget='low')
+            cards = result['guidance']['cards']
+            rules = [card['rule'] for card in cards]
+            self.assertIn('flood-exposure-observation', rules)
+            self.assertIn('flood-warning-action-plan', rules)
+            self.assertIn('flood-protect-assets', rules)
+            self.assertIn('flood-drainage-neighbour-check', rules)
+            self.assertTrue(any('Flood exposure' in gap for gap in result['guidance']['gaps']))
+            for card in cards:
+                self.assertLessEqual(len(card['action']), 240)
+                self.assertEqual(result['checks'][card['check_index']], card['action'])
+            warning = next(card for card in cards if card['rule'] == 'flood-warning-action-plan')
+            self.assertIn('does not issue official flood alerts', warning['why'])
+            exposure = next(card for card in cards if card['rule'] == 'flood-exposure-observation')
+            self.assertIn('do not calculate flood probability', exposure['why'])
+
+    def test_flood_prompts_do_not_appear_for_water_log(self):
+        rules = [card['rule'] for card in generate('water-log', climate='wet')['guidance']['cards']]
+        self.assertFalse(any(rule.startswith('flood-') for rule in rules))
+
     def test_weather_optional_no_drought_or_forecast_inference(self):
         snapshot = dict(location=dict(label='Test town'), retrieved_at='2026-10-19T12:00:00Z',
                         days=[dict(date=f'2026-10-{i}',precipitation=0) for i in range(18,22)])
