@@ -31,11 +31,21 @@ Growth choices now include vegetative, flowering, grain filling and ripening, al
 | flood-warning-action-plan | Soil cover or rainwater | Identify official warning sources, alert-sharing roles and locally agreed safe actions | UNDRR people-centred warning/preparedness principles; not an official alert |
 | flood-protect-assets | Soil cover or rainwater | Move vulnerable supplies and records to a secure location before a warning; contain hazardous materials | AdaptTrail preparedness prompt |
 | flood-drainage-neighbour-check | Soil cover or rainwater | Seek local advice on maintaining drainage without shifting runoff risk | AdaptTrail precaution; not an engineering design |
+| crop-identification-first | Any supported approach when crop is blank | Identify crop and variety before checking crop requirements | AdaptTrail planning prompt; no crop recommendation |
+| crop-variety-local-check | Any supported approach when crop is supplied | Verify locally recommended crop/variety, seed quality and pest/disease pressures | FAO land-evaluation context; local validation required |
+| crop-season-fit | Any supported approach | Compare local planting window and crop duration with advice from extension services | FAO crop-water/growing-period context; no planting calendar generated |
+| crop-site-requirements | Any supported approach | Ask an adviser to compare crop needs with soil, drainage, water and known site constraints | FAO land-evaluation context; no suitability score or site measurements |
 | soil-test-before-amendments | Soil cover | Seek soil-laboratory or extension advice before applying fertiliser, lime, manure or other amendments | AdaptTrail precaution; no nutrient diagnosis or application rate |
 | erosion-observation | Soil cover | Observe runoff paths, rills, exposed roots and deposited soil after rain | AdaptTrail observation prompt; local assessment required |
 | weather-context | Successfully saved weather snapshot | Check site conditions using forecast context | Saved Open-Meteo data + AdaptTrail planning logic |
 
 Check-first constraints appear before general planning steps. Low water availability does not override reported poor drainage. Unknown values never become favourable conditions. Forecast rain does not cancel soil checks; three dry forecast days do not diagnose drought. Missing weather generates an explicit limitation while preserving other suggestions.
+
+## Crop selection and suitability boundaries
+
+Crop-selection prompts now apply across all three supported assessment approaches. If a crop is named, the user is asked to verify the crop and variety with local extension services or a trusted seed supplier, compare the local planting window with expected crop duration, and review soil, drainage, water reliability and known site constraints with an adviser. If no crop is named, the user is asked to identify the intended crop before attempting those checks.
+
+These prompts do not recommend or rank crops, generate a suitability score, confirm a variety's performance, produce a planting calendar or guarantee maturity. The current form does not collect verified soil depth, pH, nutrient status, salinity, slope, elevation, flood level, pest pressure, seed quality or locally validated crop thresholds. Country and region are context only and are not used to infer crop suitability. Local extension advice, seed certification and site-specific measurements remain necessary.
 
 ## Flood-risk and flood-management boundaries
 
