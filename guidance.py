@@ -206,5 +206,5 @@ def add_guidance(approach, values, result):
         result['checks'].append(card['action'])
     result['guidance'] = dict(version=VERSION, cards=cards, gaps=gaps, maize=maize,
         scope='Maize planning prompts plus selected soil, resource and weather checks.' if maize else 'General planning checks for the selected approach; no crop-specific recommendation.',
-        limitation='Source-informed rules, not a locally validated agricultural recommendation. No irrigation amounts, yield forecasts or suitability scores are calculated.')
+        limitation='Source-informed rules, not a locally validated agricultural recommendation. No irrigation amounts, yield forecasts, suitability scores or quantified water savings are calculated.')
     return result
