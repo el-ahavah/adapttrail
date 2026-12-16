@@ -64,6 +64,14 @@ The soil-cover pathway now adds three preparedness prompts: inventory water sour
 
 These prompts do not measure water supply, forecast drought, diagnose crop stress, determine crop-specific water requirements or prescribe irrigation quantities. Wilting and leaf rolling can have causes other than drought. A saved short-range weather forecast is context only and must not be treated as a seasonal drought outlook. Local water access, competing uses, crop needs and regional advice remain essential.
 
+## Broader climate-resilient farming boundaries
+
+The soil-cover pathway now includes seven planning prompts: review crop diversification opportunities; record recent crop sequences before discussing rotation; check intercropping compatibility with local advice; assess tree integration with an agroforestry adviser; monitor and record pest or disease symptoms; review integrated pest-management responses; and keep a seasonal record of locally observed climate risks and contingencies.
+
+These are planning prompts, not prescriptions. AdaptTrail does not select crop combinations, generate crop-rotation schedules, determine intercropping compatibility, select tree species or spacing, diagnose pests or diseases, calculate treatment thresholds, recommend pesticide products or doses, predict seasonal climate conditions, or quantify climate risk. Local extension and agroforestry advice remains necessary. Any pesticide use must comply with local law and product labels and protect people, pollinators, water and other non-target areas. Use trained applicators where required.
+
+The prompts are limited to the existing soil-cover farming pathway. They do not automatically appear in the rainwater-collection or water-monitoring pathways, and they do not add new structured crop or farm-history fields. User-entered crop, soil, water and climate answers remain context only; the rules do not infer suitability from a country or region.
+
 ## Water conservation boundaries
 
 The three supported assessment approaches now include a basic water-use baseline and a visible-loss check. Soil-cover assessments also prompt users to observe soil moisture, plant condition and runoff before discussing watering timing or delivery methods with a local adviser. Rainwater assessments prompt covered and screened storage, clean collection surfaces and safe overflow management. Water-monitoring assessments prompt consistent records, units, sources and time periods, with estimates distinguished from meter readings.
