@@ -16,7 +16,7 @@ AdaptTrail helps farmers, community groups, schools and local organisations lear
 
 The learning journey is **Discover → Assess (optional) → Adapt → Track → Share**. Location supports decisions alongside soil, crops, growth stage, water, resources, and local knowledge. The platform is intended for use across countries, with an initial pilot still to be organised.
 
-The starter collection covers land restoration, farming, water and urban heat. Preliminary assessment rules currently cover only **soil cover, rainwater collection and water monitoring**; they do not rate every technique in the collection.
+The starter collection covers land restoration, farming, water and urban heat. Preliminary assessment rules currently cover **soil cover, rainwater collection and water monitoring**, with shared crop-planning and water-conservation prompts; they do not rate every technique in the collection.
 
 ## What works today
 
