@@ -105,11 +105,11 @@ def add_guidance(approach, values, result):
     add('water-use-baseline', 'Understand where water is used',
         'List the main water uses for this project and record a simple, repeatable estimate or observation before changing practices.',
         'A baseline helps compare records over time, but estimates are not meter readings and do not prove that a change saved water.',
-        ['water', 'measurement'])
+        ['water', 'measurement'], 'water-conservation')
     add('water-loss-check', 'Check for avoidable water loss',
         'Look over accessible taps, hoses, connections, channels and storage for visible leaks or overflow; arrange safe repairs or local help where needed.',
         'Visible leaks can waste water, but this check does not measure losses or assess pipe, pump or electrical safety.',
-        ['water', 'maintenance'])
+        ['water', 'maintenance'], 'water-conservation')
     if approach == 'rainwater':
         add('water-storage-safety', 'Maintain rainwater storage safely',
             'Keep tanks covered and screened, check gutters and overflow paths, and prevent debris, animals and chemicals from contaminating stored water.',
@@ -119,7 +119,7 @@ def add_guidance(approach, values, result):
         add('water-application-review', 'Review watering practices before using more water',
             'Observe soil moisture and plant condition, check for runoff, and ask a local adviser whether timing or delivery methods could reduce avoidable losses.',
             'The right practice depends on crop, growth stage, soil and local conditions. AdaptTrail does not set irrigation amounts or schedules.',
-            ['crop', 'growth', 'soil', 'water'])
+            ['crop', 'growth', 'soil', 'water'], 'water-conservation')
     if approach == 'water-log':
         add('water-record-consistency', 'Track water use consistently',
             'Record the same water-use measure, unit, source and time period each time; note estimates separately from meter readings.',
