@@ -10,7 +10,7 @@ SOURCES = {
     'crop-water': dict(title='FAO: Crop water needs', url='https://www.fao.org/4/s2022e/s2022e07.htm', scope='Growing-period duration varies by crop, variety, climate and planting date; local data should take precedence.'),
     'water-conservation': dict(title='FAO: Improving water-use efficiency', url='https://www.fao.org/4/w3094e/w3094e04.htm', scope='General conservation principles; no site-specific irrigation method or schedule is prescribed.'),
     'resilient-farming': dict(title='FAO: Conservation Agriculture principles', url='https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/en', scope='General principles of soil cover, reduced disturbance and species diversification; practices require local adaptation.'),
-    'ipm': dict(title='FAO: Integrated Pest Management', url='https://www.fao.org/pest-and-pesticide-management/ipm/integrated-pest-management/en/', scope='Integrated, crop- and location-specific pest management; no pesticide prescription is generated.'),
+    'ipm': dict(title='FAO: Integrated Pest Management', url='https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/scpi-home/managing-ecosystems/integrated-pest-management/ipm-how/en/', scope='Integrated, crop- and location-specific pest management; no pesticide prescription is generated.'),
     'agroforestry': dict(title='FAO: Agroforestry', url='https://www.fao.org/sustainable-forest-management-toolbox/modules/agroforestry/2/en', scope='Site-specific integration of trees with crops or livestock; suitability and design require local assessment.'),
 }
 
