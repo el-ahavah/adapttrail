@@ -46,6 +46,10 @@ Measurement comparisons require matching metrics/units and confirmation of compa
 
 Low-data mode reduces optional assets but still requires a connection. Offline saving, translations, USSD/SMS access, automatic alerts, structured evidence review, team workspaces, advanced condition filters and cost/currency tracking remain future work. Self-service account deletion is available from the signed-in navigation and requires the current password plus exact username confirmation. It removes the account's private projects, assessments, related records and published stories from AdaptTrail. Password recovery is not yet available because accounts do not have verified email addresses or a configured email-delivery service.
 
+## Climate-resilient farming guidance
+
+The soil-cover assessment pathway includes preliminary planning prompts for crop diversification, crop rotation, intercropping, agroforestry, integrated pest management and seasonal climate-risk preparation. These prompts encourage users to record observations and seek local agricultural advice; they do not generate crop combinations or rotation schedules, select tree species, diagnose pests, prescribe pesticides, or predict seasonal climate conditions. Guidance is not a substitute for local extension services or trained agricultural professionals. See [Guidance rules](docs/GUIDANCE_RULES.md) for the full scope and limitations.
+
 ## Relationship to the Global Goals
 
 The intended focus supports water conservation and climate adaptation, particularly SDG 6 (Clean Water and Sanitation) and SDG 13 (Climate Action). Shared learning may also support SDG 17 (Partnerships for the Goals). This is an independent initiative; alignment does not imply UN affiliation or endorsement.
