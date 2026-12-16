@@ -147,6 +147,27 @@ class GuidanceRulesTests(unittest.TestCase):
             self.assertIn('crop-season-fit', rules)
             self.assertIn('crop-site-requirements', rules)
 
+    def test_water_conservation_prompts_cover_each_supported_approach(self):
+        expected = {
+            'garden-mulch': {'water-use-baseline', 'water-loss-check', 'water-application-review'},
+            'rainwater': {'water-use-baseline', 'water-loss-check', 'water-storage-safety'},
+            'water-log': {'water-use-baseline', 'water-loss-check', 'water-record-consistency'},
+        }
+        for approach, required in expected.items():
+            result = generate(approach, water='low', measurement='unknown', maintenance='available')
+            cards = result['guidance']['cards']
+            rules = {card['rule'] for card in cards}
+            self.assertTrue(required.issubset(rules))
+            for card in cards:
+                self.assertLessEqual(len(card['action']), 240)
+                self.assertEqual(result['checks'][card['check_index']], card['action'])
+        storage = next(card for card in generate('rainwater')['guidance']['cards'] if card['rule'] == 'water-storage-safety')
+        self.assertIn('cannot confirm water is safe', storage['why'])
+        application = next(card for card in generate('garden-mulch')['guidance']['cards'] if card['rule'] == 'water-application-review')
+        self.assertIn('does not set irrigation amounts', application['why'])
+        tracking = next(card for card in generate('water-log')['guidance']['cards'] if card['rule'] == 'water-record-consistency')
+        self.assertIn('do not establish the cause', tracking['why'])
+
     def test_weather_optional_no_drought_or_forecast_inference(self):
         snapshot = dict(location=dict(label='Test town'), retrieved_at='2026-10-19T12:00:00Z',
                         days=[dict(date=f'2026-10-{i}',precipitation=0) for i in range(18,22)])
