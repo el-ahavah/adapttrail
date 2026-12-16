@@ -168,6 +168,33 @@ class GuidanceRulesTests(unittest.TestCase):
         tracking = next(card for card in generate('water-log')['guidance']['cards'] if card['rule'] == 'water-record-consistency')
         self.assertIn('do not establish the cause', tracking['why'])
 
+    def test_climate_resilient_farming_prompts_are_practical_and_bounded(self):
+        expected = {
+            'crop-diversity-review', 'crop-rotation-record', 'intercropping-local-check',
+            'agroforestry-site-review', 'ipm-field-monitoring', 'ipm-safe-response',
+            'climate-risk-season-review',
+        }
+        for approach in ['garden-mulch']:
+            result = generate(approach, crop='maize', growth='vegetative', water='medium')
+            cards = result['guidance']['cards']
+            rules = {card['rule'] for card in cards}
+            self.assertTrue(expected.issubset(rules))
+            for card in cards:
+                self.assertLessEqual(len(card['action']), 240)
+                self.assertEqual(result['checks'][card['check_index']], card['action'])
+        for approach in ['rainwater', 'water-log']:
+            rules = {card['rule'] for card in generate(approach)['guidance']['cards']}
+            self.assertTrue(expected.isdisjoint(rules))
+        result = generate('garden-mulch')
+        cards = {card['rule']: card for card in result['guidance']['cards']}
+        self.assertIn('locally suitable', cards['crop-rotation-record']['action'])
+        self.assertIn('does not generate a rotation schedule', cards['crop-rotation-record']['why'])
+        self.assertIn('does not identify pests or diseases', cards['ipm-field-monitoring']['why'])
+        self.assertIn('Follow product labels and local law', cards['ipm-safe-response']['action'])
+        self.assertIn('does not select tree species', cards['agroforestry-site-review']['why'])
+        for rule in expected:
+            self.assertTrue(cards[rule]['source']['url'].startswith('https://www.fao.org/'))
+
     def test_weather_optional_no_drought_or_forecast_inference(self):
         snapshot = dict(location=dict(label='Test town'), retrieved_at='2026-10-19T12:00:00Z',
                         days=[dict(date=f'2026-10-{i}',precipitation=0) for i in range(18,22)])
