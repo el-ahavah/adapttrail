@@ -100,6 +100,31 @@ def add_guidance(approach, values, result):
         add('upkeep-plan', 'Arrange help with upkeep',
             'Identify someone who can maintain the approach, or review an alternative with lower upkeep needs before starting.',
             'You reported no maintenance capacity; having materials alone does not resolve that constraint.', ['maintenance'], priority='Check first')
+    # Water-conservation prompts are practical checks, not calculated savings or prescriptions.
+    add('water-use-baseline', 'Understand where water is used',
+        'List the main water uses for this project and record a simple, repeatable estimate or observation before changing practices.',
+        'A baseline helps compare records over time, but estimates are not meter readings and do not prove that a change saved water.',
+        ['water', 'measurement'])
+    add('water-loss-check', 'Check for avoidable water loss',
+        'Look over accessible taps, hoses, connections, channels and storage for visible leaks or overflow; arrange safe repairs or local help where needed.',
+        'Visible leaks can waste water, but this check does not measure losses or assess pipe, pump or electrical safety.',
+        ['water', 'maintenance'])
+    if approach == 'rainwater':
+        add('water-storage-safety', 'Maintain rainwater storage safely',
+            'Keep tanks covered and screened, check gutters and overflow paths, and prevent debris, animals and chemicals from contaminating stored water.',
+            'Safe storage reduces some contamination and pest risks, but appearance alone cannot confirm water is safe to drink or use on food.',
+            ['storage', 'use'], 'rainwater', 'Check first')
+    if approach == 'garden-mulch':
+        add('water-application-review', 'Review watering practices before using more water',
+            'Observe soil moisture and plant condition, check for runoff, and ask a local adviser whether timing or delivery methods could reduce avoidable losses.',
+            'The right practice depends on crop, growth stage, soil and local conditions. AdaptTrail does not set irrigation amounts or schedules.',
+            ['crop', 'growth', 'soil', 'water'])
+    if approach == 'water-log':
+        add('water-record-consistency', 'Track water use consistently',
+            'Record the same water-use measure, unit, source and time period each time; note estimates separately from meter readings.',
+            'Consistent records make comparisons clearer, but they do not establish the cause of a change or calculate water saved.',
+            ['measurement', 'water'])
+
     if approach == 'water-log':
         add('measurement-plan', 'Make your records comparable',
             'Choose a metric, unit, repeatable method and measurement period; record a baseline before making changes.',
