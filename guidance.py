@@ -8,6 +8,7 @@ SOURCES = {
     'flood': dict(title='UNDRR: Words into Action — Multi-hazard early warning systems', url='https://www.undrr.org/words-into-action/guide-multi-hazard-early-warning', scope='General people-centred risk knowledge, warning communication and preparedness; local flood warnings and plans take precedence.'),
     'crop': dict(title='FAO: Agro-ecological zoning and land evaluation', url='https://www.fao.org/geospatial/our-focus/agro-ecological-zoning---land-evaluation/', scope='Explains matching crop requirements with climate, soil and site constraints; AdaptTrail does not run an FAO suitability model.'),
     'crop-water': dict(title='FAO: Crop water needs', url='https://www.fao.org/4/s2022e/s2022e07.htm', scope='Growing-period duration varies by crop, variety, climate and planting date; local data should take precedence.'),
+    'water-conservation': dict(title='FAO: Improving water-use efficiency', url='https://www.fao.org/4/W3094E/w3094e04.htm', scope='General conservation principles; no site-specific irrigation method or schedule is prescribed.'),
 }
 
 
