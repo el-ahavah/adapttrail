@@ -83,7 +83,7 @@ Sources checked on 19 October 2026:
 - [FAO: Soil and water](https://www.fao.org/4/r4082e/r4082e03.htm), sections 2.2–2.4. Used for general principles only, not numerical application schedules.
 - [FAO: Influence of water shortages on yields](https://www.fao.org/4/t7202e/t7202e05.htm), section 2.2 and Table 2. Used for maize stage awareness, not yield estimates or a site-specific water allocation.
 - [CDC: Collecting rainwater and your health](https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html), dated 23 July 2024. General water-quality guidance from the US; local requirements must still be checked.
-- [FAO: Improving water-use efficiency](https://www.fao.org/4/W3094E/w3094e04.htm). Used for general water-conservation context only; no local irrigation prescription is derived.
+- [FAO: Improving water-use efficiency](https://www.fao.org/4/w3094e/w3094e04.htm). Used for general water-conservation context only; no local irrigation prescription is derived.
 - [Open-Meteo](https://open-meteo.com/) supplies optional forecast data. Weather-provider attribution and license remain in the weather section. The provider does not author AdaptTrail's suggestions.
 
 Sources inform the explanations; they do not endorse this engine. All suggested actions are AdaptTrail interpretations, not quotations. The displayed reference-check date is not an agronomist approval date. **Local agricultural review and farmer validation remain outstanding.** No named reviewer, independent verification or measured impact is claimed.
