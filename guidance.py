@@ -9,6 +9,9 @@ SOURCES = {
     'crop': dict(title='FAO: Agro-ecological zoning and land evaluation', url='https://www.fao.org/geospatial/our-focus/agro-ecological-zoning---land-evaluation/', scope='Explains matching crop requirements with climate, soil and site constraints; AdaptTrail does not run an FAO suitability model.'),
     'crop-water': dict(title='FAO: Crop water needs', url='https://www.fao.org/4/s2022e/s2022e07.htm', scope='Growing-period duration varies by crop, variety, climate and planting date; local data should take precedence.'),
     'water-conservation': dict(title='FAO: Improving water-use efficiency', url='https://www.fao.org/4/w3094e/w3094e04.htm', scope='General conservation principles; no site-specific irrigation method or schedule is prescribed.'),
+    'resilient-farming': dict(title='FAO: Conservation Agriculture principles', url='https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/en', scope='General principles of soil cover, reduced disturbance and species diversification; practices require local adaptation.'),
+    'ipm': dict(title='FAO: Integrated Pest Management', url='https://www.fao.org/pest-and-pesticide-management/ipm/integrated-pest-management/en/', scope='Integrated, crop- and location-specific pest management; no pesticide prescription is generated.'),
+    'agroforestry': dict(title='FAO: Agroforestry', url='https://www.fao.org/sustainable-forest-management-toolbox/modules/agroforestry/2/en', scope='Site-specific integration of trees with crops or livestock; suitability and design require local assessment.'),
 }
 
 
@@ -178,6 +181,38 @@ def add_guidance(approach, values, result):
             gaps.append('Soil type is unknown; identify it locally before selecting soil amendments or changing management.')
         if values.get('drainage') == 'unknown':
             gaps.append('Drainage has not been assessed; observe the plot after rainfall before changing watering or soil-cover practices.')
+
+    # Broader climate-resilient farming prompts. These are discussion starters,
+    # not prescriptions or guarantees; they are limited to the soil-cover farm pathway.
+    if approach == 'garden-mulch':
+        add('crop-diversity-review', 'Review opportunities to diversify crops',
+            'List the crops grown on each plot and discuss locally suitable ways to spread production across crops or seasons with an extension adviser.',
+            'Diversification may spread some production risks, but extra crops can add labour, input costs and market risks. AdaptTrail does not rank crop combinations.',
+            ['crop', 'budget'], 'resilient-farming')
+        add('crop-rotation-record', 'Record recent crop sequences before planning rotation',
+            'Write down which crops and crop families occupied each plot in recent seasons, then ask an adviser which locally suitable rotation could interrupt recurring pest or disease cycles.',
+            'Rotation depends on crop families, local pests, soil, markets and season length. This prompt does not generate a rotation schedule or guarantee pest control.',
+            ['crop', 'soil'], 'ipm')
+        add('intercropping-local-check', 'Check intercropping compatibility locally',
+            'Ask a local extension adviser whether the proposed crop combination is compatible in planting time, spacing, water needs, maturity and harvest access before trying it on a small area.',
+            'Intercropping combinations are context-specific and can increase competition for light, water, nutrients or labour. No companion-crop pairing is recommended here.',
+            ['crop', 'water', 'budget'], 'resilient-farming')
+        add('agroforestry-site-review', 'Assess tree integration before planting',
+            'Discuss suitable locally adapted tree species, spacing, mature canopy, root competition, land rights and maintenance with an agroforestry adviser; trial a small area first where appropriate.',
+            'Trees can affect crops, water, light and land use over many years. AdaptTrail does not select tree species, design spacing or establish site suitability.',
+            ['soil', 'water', 'budget', 'maintenance'], 'agroforestry')
+        add('ipm-field-monitoring', 'Monitor pests, diseases and beneficial organisms',
+            'Inspect crops regularly and record the affected plant, location, visible symptoms and changes over time; seek a local diagnosis before choosing a control measure.',
+            'Similar symptoms can have different causes. This prompt does not identify pests or diseases, set action thresholds or prescribe pesticides.',
+            ['crop', 'growth'], 'ipm')
+        add('ipm-safe-response', 'Review pest responses using integrated management',
+            'Discuss prevention, field hygiene, resistant locally recommended varieties, physical or biological options and any necessary approved treatment with a trained local adviser.',
+            'Pesticide choice and use are crop-, pest- and jurisdiction-specific. Follow product labels and local law; use trained applicators and protect people, pollinators, water and other non-target areas.',
+            ['crop', 'budget', 'maintenance'], 'ipm', 'Check first')
+        add('climate-risk-season-review', 'Review seasonal climate risks and farm contingencies',
+            'Keep a seasonal record of locally observed rainfall shifts, heat, dry spells, flooding and crop disruptions; agree practical response options with farmers and local advisers before the next season.',
+            'Past observations support discussion but do not predict future conditions. AdaptTrail does not provide seasonal forecasts or quantify climate risk.',
+            ['climate', 'crop', 'water'], 'resilient-farming')
 
     weather = result.get('weather')
     if weather:
