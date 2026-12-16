@@ -38,6 +38,11 @@ Growth choices now include vegetative, flowering, grain filling and ripening, al
 | soil-test-before-amendments | Soil cover | Seek soil-laboratory or extension advice before applying fertiliser, lime, manure or other amendments | AdaptTrail precaution; no nutrient diagnosis or application rate |
 | erosion-observation | Soil cover | Observe runoff paths, rills, exposed roots and deposited soil after rain | AdaptTrail observation prompt; local assessment required |
 | weather-context | Successfully saved weather snapshot | Check site conditions using forecast context | Saved Open-Meteo data + AdaptTrail planning logic |
+| water-use-baseline | All supported approaches | Record main water uses and a repeatable baseline | FAO water-conservation principles + AdaptTrail recordkeeping |
+| water-loss-check | All supported approaches | Check accessible fittings, channels and storage for visible leaks or overflow | FAO water-conservation principles; no technical safety inspection |
+| water-storage-safety | Rainwater collection | Keep storage covered and screened, maintain gutters/overflow and reduce contamination risks | CDC rainwater health guidance; visual checks do not establish potability |
+| water-application-review | Soil cover | Observe soil and plant conditions, check runoff and seek local advice on efficient delivery | FAO water-conservation principles; no irrigation schedule or amount |
+| water-record-consistency | Water monitoring | Keep units, methods, sources and periods consistent; distinguish estimates from meter readings | FAO water-conservation principles + AdaptTrail recordkeeping |
 
 Check-first constraints appear before general planning steps. Low water availability does not override reported poor drainage. Unknown values never become favourable conditions. Forecast rain does not cancel soil checks; three dry forecast days do not diagnose drought. Missing weather generates an explicit limitation while preserving other suggestions.
 
@@ -59,6 +64,12 @@ The soil-cover pathway now adds three preparedness prompts: inventory water sour
 
 These prompts do not measure water supply, forecast drought, diagnose crop stress, determine crop-specific water requirements or prescribe irrigation quantities. Wilting and leaf rolling can have causes other than drought. A saved short-range weather forecast is context only and must not be treated as a seasonal drought outlook. Local water access, competing uses, crop needs and regional advice remain essential.
 
+## Water conservation boundaries
+
+The three supported assessment approaches now include a basic water-use baseline and a visible-loss check. Soil-cover assessments also prompt users to observe soil moisture, plant condition and runoff before discussing watering timing or delivery methods with a local adviser. Rainwater assessments prompt covered and screened storage, clean collection surfaces and safe overflow management. Water-monitoring assessments prompt consistent records, units, sources and time periods, with estimates distinguished from meter readings.
+
+These prompts do not measure total water use, quantify leakage, calculate savings, prescribe irrigation amounts or schedules, or certify storage water as safe. Do not climb onto roofs or handle electrical pumps or unsafe equipment to perform checks; use qualified local help where needed. Rainwater intended for drinking or cooking still requires locally appropriate water-quality advice and treatment. Reuse of greywater or other wastewater is not recommended by these prompts; check local public-health and agricultural requirements before any reuse.
+
 ## Soil health and fertility boundaries
 
 The soil-cover pathway now adds three general planning prompts: a repeatable visual baseline, observation for possible erosion after rainfall, and a soil-test/extension-service check before applying fertiliser, lime, manure or other amendments. These prompts do not diagnose nutrient deficiencies, organic-matter levels, soil structure or erosion severity. Soil texture and visual appearance are not substitutes for a laboratory result. AdaptTrail does not calculate amendment types, application rates or treatment schedules. Local extension guidance and site-specific assessment remain necessary.
@@ -72,6 +83,7 @@ Sources checked on 19 October 2026:
 - [FAO: Soil and water](https://www.fao.org/4/r4082e/r4082e03.htm), sections 2.2–2.4. Used for general principles only, not numerical application schedules.
 - [FAO: Influence of water shortages on yields](https://www.fao.org/4/t7202e/t7202e05.htm), section 2.2 and Table 2. Used for maize stage awareness, not yield estimates or a site-specific water allocation.
 - [CDC: Collecting rainwater and your health](https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html), dated 23 July 2024. General water-quality guidance from the US; local requirements must still be checked.
+- [FAO: Improving water-use efficiency](https://www.fao.org/4/W3094E/w3094e04.htm). Used for general water-conservation context only; no local irrigation prescription is derived.
 - [Open-Meteo](https://open-meteo.com/) supplies optional forecast data. Weather-provider attribution and license remain in the weather section. The provider does not author AdaptTrail's suggestions.
 
 Sources inform the explanations; they do not endorse this engine. All suggested actions are AdaptTrail interpretations, not quotations. The displayed reference-check date is not an agronomist approval date. **Local agricultural review and farmer validation remain outstanding.** No named reviewer, independent verification or measured impact is claimed.
