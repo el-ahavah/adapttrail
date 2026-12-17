@@ -32,10 +32,14 @@ class NoticeRulesTests(unittest.TestCase):
         self.assertEqual([n['kind'] for n in notices],['rain','temperature'])
         self.assertEqual(notices[0]['dates'],[snap['days'][2]['date']])
         self.assertIn('poor drainage',notices[0]['action'])
+        self.assertEqual(notices[0]['forecast_values'],[dict(date=snap['days'][2]['date'],precipitation_mm=snap['days'][2]['precipitation'])])
         for day in snap['days'][1:]: day['precipitation']=0
         notices = make_notices(snap,prefs,{})
         self.assertEqual([n['kind'] for n in notices],['dry','temperature'])
         self.assertIn('does not establish drought',notices[0]['reason'])
+        self.assertEqual(len(notices[0]['forecast_values']),3)
+        self.assertTrue(all(value['precipitation_mm'] == 0 for value in notices[0]['forecast_values']))
+        self.assertIn('maximum_c',notices[1]['forecast_values'][0])
         prefs.update(rain=False,dry=False,temperature_limit=31)
         self.assertEqual(make_notices(snap,prefs,{}),[])
 
