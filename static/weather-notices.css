@@ -6,3 +6,7 @@
 [data-weather-request] [role="status"]{display:block;margin-top:12px}
 [data-weather-request][aria-busy="true"] .button{cursor:wait;opacity:.8}
 @media(max-width:600px){[data-weather-request] fieldset{padding:14px 10px}[data-weather-request] .button{max-width:100%;white-space:normal}}
+
+.weather-reminder-details{margin:1rem 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.weather-reminder-details ul{margin:.5rem 0 0;padding-left:1.25rem}
+.weather-reminder-details li{margin:.35rem 0;overflow-wrap:anywhere}
