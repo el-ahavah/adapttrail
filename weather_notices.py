@@ -48,9 +48,11 @@ def make_notices(snapshot, preferences, context):
         if context.get('drainage') == 'poor':
             action = 'You reported poor drainage. Check for standing water and seek local drainage advice before adding water or soil cover.'
         notices.append(dict(kind='rain',title='Precipitation in the forecast',dates=[day['date'] for day in rain_days],
+                            forecast_values=[dict(date=day['date'], precipitation_mm=day['precipitation']) for day in rain_days],
                             reason='At least one forecast day has more than 0 mm precipitation. This includes rain, showers or snow; it is not a heavy-rain or flood warning.',action=action))
     if preferences['dry'] and all(day['precipitation'] == 0 for day in days):
         notices.append(dict(kind='dry',title='No precipitation in this three-day forecast',dates=[day['date'] for day in days],
+                            forecast_values=[dict(date=day['date'], precipitation_mm=day['precipitation']) for day in days],
                             reason='All three forecast days show 0 mm. This does not establish drought or soil dryness.',
                             action='Check actual soil moisture and the water available before planning your next action.'))
     if preferences['temperature']:
@@ -58,6 +60,7 @@ def make_notices(snapshot, preferences, context):
         warm_days = [day for day in days if day['high'] >= limit]
         if warm_days:
             notices.append(dict(kind='temperature',title='Your temperature reminder limit is reached',dates=[day['date'] for day in warm_days],
+                                forecast_values=[dict(date=day['date'], maximum_c=day['high']) for day in warm_days],
                                 reason=f'Forecast daily maximum temperature reaches your chosen {limit:g} °C limit. This is not a crop-damage or health threshold.',
                                 action='Review local guidance for your crop and growth stage and check site conditions before changing your plan.'))
     return notices
