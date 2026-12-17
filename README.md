@@ -16,7 +16,7 @@ AdaptTrail helps farmers, community groups, schools and local organisations lear
 
 The learning journey is **Discover → Assess (optional) → Adapt → Track → Share**. Location supports decisions alongside soil, crops, growth stage, water, resources, and local knowledge. The platform is intended for use across countries, with an initial pilot still to be organised.
 
-The starter collection covers land restoration, farming, water and urban heat. Preliminary assessment rules currently cover **soil cover, rainwater collection and water monitoring**, with shared crop-planning and water-conservation prompts; they do not rate every technique in the collection.
+The starter collection covers land restoration, farming, water and urban heat. Preliminary assessment rules cover **soil cover, rainwater collection and water monitoring**. Across these pathways, the engine provides preliminary prompts for soil health, drought preparedness, flood preparedness, crop selection, water conservation and climate-resilient farming. The guidance is not a rating of every technique in the collection.
 
 ## What works today
 
@@ -24,7 +24,7 @@ The starter collection covers land restoration, farming, water and urban heat. P
 | --- | --- |
 | Discover | Six attributed external summaries, separately labelled fictional demos, published community stories, action filtering and optional text search. |
 | Private projects | Account-owned drafts, source links, adaptation notes, project status and reusable local conditions. |
-| Assessments | Saved answers, rule versions, explanations, missing information and limited maize planning prompts for soil cover. |
+| Assessments | Saved answers, rule versions, explanations, missing information and preliminary planning prompts for soil health, drought/flood preparedness, crop selection, water conservation and climate-resilient farming. |
 | Weather | Optional Open-Meteo assessment snapshots and project notices refreshed with **Check weather now**. |
 | Checklists | Add or import an assessment check, edit, complete, reopen, archive and restore tasks. |
 | Progress | Dated observations, optional measurements, links to completed tasks and comparisons of compatible baseline/follow-up entries. |
@@ -38,17 +38,17 @@ Start through **My dashboard → Create a draft**, or adapt an example from Disc
 
 External examples are attributed summaries, not AdaptTrail pilot results. Fictional demonstrations are labelled and must never count as impact. Published community stories are self-reported; featuring a story does not verify its claims.
 
-Guidance uses transparent preliminary rules, not AI predictions or independently validated agricultural recommendations. Only exact crop names maize, corn and grain maize enable the limited crop-specific prompts. Seek relevant local expertise before applying an approach.
+Guidance uses transparent preliminary rules, not AI predictions or independently validated agricultural recommendations. General crop-selection prompts ask users to verify crop and variety, season and site requirements locally. Only exact crop names maize, corn and grain maize enable the additional maize growth-stage prompts for the soil-cover pathway. Other crop names do not receive crop-specific agronomic recommendations. Seek relevant local expertise before applying any approach.
 
 Weather is supporting context. Forecasts are model values, not measurements at a farm. Notices update on request and send no SMS, email or push alerts. Failed or outdated weather checks are identified; no drought diagnosis, yield forecast or crop-damage threshold is claimed.
 
 Measurement comparisons require matching metrics/units and confirmation of comparable methods, scope and periods. Missing values are not zero, and differences do not establish that an action caused a change. No verified farmer impact, partnership or UN endorsement is claimed.
 
-Low-data mode reduces optional assets but still requires a connection. Offline saving, translations, USSD/SMS access, automatic alerts, structured evidence review, team workspaces, advanced condition filters and cost/currency tracking remain future work. Self-service account deletion is available from the signed-in navigation and requires the current password plus exact username confirmation. It removes the account's private projects, assessments, related records and published stories from AdaptTrail. Password recovery is not yet available because accounts do not have verified email addresses or a configured email-delivery service.
+Low-data mode reduces optional assets but still requires a connection. Offline saving, translations, USSD/SMS access, automatic alerts, structured evidence review, team workspaces, advanced condition filters and cost/currency tracking remain future work. Self-service account deletion is available from the signed-in navigation and requires the current password plus exact username confirmation. It removes the account's private projects, assessments, related records and published stories from AdaptTrail. Password recovery is not available because accounts do not have verified email addresses or a configured email-delivery service.
 
 ## Climate-resilient farming guidance
 
-The soil-cover assessment pathway includes preliminary planning prompts for crop diversification, crop rotation, intercropping, agroforestry, integrated pest management and seasonal climate-risk preparation. These prompts encourage users to record observations and seek local agricultural advice; they do not generate crop combinations or rotation schedules, select tree species, diagnose pests, prescribe pesticides, or predict seasonal climate conditions. Guidance is not a substitute for local extension services or trained agricultural professionals. See [Guidance rules](docs/GUIDANCE_RULES.md) for the full scope and limitations.
+Assessment guidance is organised around six areas: soil health and fertility, drought preparedness, flood preparedness, crop selection and suitability, water conservation, and broader climate-resilient farming. The broader farming prompts currently appear in the soil-cover pathway and cover crop diversification, rotation, intercropping, agroforestry, integrated pest management and seasonal risk review. They encourage observation and consultation with local advisers; they do not diagnose soil or plant conditions, score crop suitability, prescribe inputs or pesticide treatments, design rotations or agroforestry layouts, or predict climate conditions. All guidance remains preliminary and requires local agricultural review and farmer validation. See [Guidance rules](docs/GUIDANCE_RULES.md) for the rule map, sources and limitations.
 
 ## Relationship to the Global Goals
 
@@ -141,7 +141,7 @@ Use this only for drafts you own. It leaves already assigned drafts unchanged. B
 
 Local accounts and drafts are not automatically copied to the hosted database. Back them up before any future import. A free provider URL can be used initially; no custom domain is required.
 
-Production enables secure cookies, response security headers, and a basic sign-in/registration rate limit. The initial service uses one Gunicorn worker. Rate-limit counters are process-local and reset on restart; shared counters and trusted proxy-aware client addressing are future improvements. Password recovery and account deletion are still pending.
+Production enables secure cookies, response security headers, and a basic sign-in/registration rate limit. The initial service uses one Gunicorn worker. Rate-limit counters are process-local and reset on restart; shared counters and trusted proxy-aware client addressing are future improvements. Password recovery is not implemented; account deletion is available as described in the account and privacy documentation.
 
 For exports, use Supabase's database backup/export tooling; keep exported account hashes and draft data private. After hosted schema or application changes, verify affected PostgreSQL workflows again. Local SQLite tests do not substitute for that check.
 
@@ -160,6 +160,6 @@ For exports, use Supabase's database backup/export tooling; keep exported accoun
 
 ### Latest recorded verification
 
-On 21 October 2026, **71 Python tests and 6 JavaScript tests passed**. Hosted verification exercised production database workflows, low-data preferences, ownership and temporary-record cleanup. Live desktop checks covered display preferences, omitted assets, keyboard skip focus and theme switching.
+On 21 October 2026, **71 Python tests and 6 JavaScript tests passed** for the Stage 5 release. Hosted verification exercised production database workflows, low-data preferences, ownership and temporary-record cleanup. Live desktop checks covered display preferences, omitted assets, keyboard skip focus and theme switching. These are historical Stage 5 results; they do not verify later changes to assessment guidance.
 
-**Stage 5 is not fully signed off.** Mobile viewport and real-device testing, screen-reader checks, slow-connection verification and print-output inspection remain pending. Stage 6 has not started.
+**Stage 5 is not fully signed off.** Mobile viewport and real-device testing, screen-reader checks, slow-connection verification and print-output inspection remain pending. The separate Stage 6 farmer pilot has not started. The six assessment-guidance work packages are feature work and should not be confused with that pilot stage. Their latest automated verification remains pending.
