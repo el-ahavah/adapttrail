@@ -18,7 +18,18 @@
 </section>
 {% if current %}
 <section aria-labelledby="reminders-heading"><h2 id="reminders-heading">Reminders from your last check</h2><div class="dashboard-activity">
-{% for notice in watch.notices %}<article class="activity-panel"><span class="badge">Forecast reminder</span><h3>{{ notice.title }}</h3><p class="note">Dates: {{ notice.dates|join(', ') }} · {{ watch.snapshot.timezone }}</p><p>{{ notice.reason }}</p><p><strong>Next step:</strong> {{ notice.action }}</p></article>{% else %}<article class="activity-panel"><h3>No selected reminder conditions matched.</h3><p>This does not mean conditions are safe. Review the forecast and local advice.</p></article>{% endfor %}
+{% for notice in watch.notices %}<article class="activity-panel"><span class="badge">Forecast reminder</span><h3>{{ notice.title }}</h3><p class="note">Dates: {{ notice.dates|join(', ') }} · {{ watch.snapshot.timezone }}</p><p>{{ notice.reason }}</p>
+{% if notice.forecast_values %}
+<div class="weather-reminder-details">
+<strong>Forecast details</strong>
+<ul>
+{% for value in notice.forecast_values %}
+<li>{{ value.date }} · {% if value.precipitation_mm is defined %}{{ value.precipitation_mm }} mm precipitation{% endif %}{% if value.maximum_c is defined %}Maximum {{ value.maximum_c }} °C{% endif %}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+<p><strong>Next step:</strong> {{ notice.action }}</p></article>{% else %}<article class="activity-panel"><h3>No selected reminder conditions matched.</h3><p>This does not mean conditions are safe. Review the forecast and local advice.</p></article>{% endfor %}
 </div><p class="note">Next steps are AdaptTrail planning prompts, not instructions from the weather provider. {% if watch.context_updated %}Project conditions last saved {{ watch.context_updated }} were used at this check.{% else %}No reusable project conditions had been saved at this check.{% endif %} After changing your project information, check weather again.</p>
 <a class="text-link" href="{{ url_for('project_context', draft_id=draft.id) }}">Review project information →</a> · <a class="text-link" href="{{ url_for('project_tasks', draft_id=draft.id) }}">Open your action checklist →</a>
 </section>
