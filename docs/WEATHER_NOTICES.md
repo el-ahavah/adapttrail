@@ -8,6 +8,7 @@ This release adds **Open weather notices** to each private project. It is an on-
 2. Choose precipitation, a three-day no-precipitation reminder, and/or a temperature reminder with a user-entered Celsius limit. Confirm consent and save.
 3. Press **Check weather now**. The existing Open-Meteo integration validates dates, units and finite values before generation.
 4. Review dates, reasons, next steps, source attribution and retrieval time. Reminders use the project conditions saved at the time of checking. Changing project conditions requires another check.
+   Each matching reminder also displays the forecast values that triggered it: daily precipitation in millimetres or daily maximum temperature in °C, with the relevant forecast date. These are model values, not observations at the project site.
 5. Turn off notices to remove their saved location, preferences and latest snapshot. Earlier assessment snapshots are separate and remain unchanged.
 
 ## Rules and boundaries
