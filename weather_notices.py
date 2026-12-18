@@ -40,31 +40,54 @@ def parse_preferences(form):
 
 
 def make_notices(snapshot, preferences, context):
+    context = context or {}
+    approach = context.get('approach', '')
     days = snapshot['days'][1:]
     notices = []
     rain_days = [day for day in days if day['precipitation'] > 0]
     if preferences['rain'] and rain_days:
-        action = 'Check actual soil moisture before changing watering. If collecting water, check surfaces, storage and overflow.'
         if context.get('drainage') == 'poor':
             action = 'You reported poor drainage. Check for standing water and seek local drainage advice before adding water or soil cover.'
+        elif approach == 'rainwater':
+            action = 'Check collection surfaces, available storage capacity and overflow paths before forecast rain. Forecast precipitation is not the amount your system will collect.'
+        elif approach == 'water-log':
+            action = 'Record the forecast dates and amounts separately from any rain you actually observe or measure at the project site.'
+        else:
+            action = 'Check actual soil moisture before changing watering. If the project has seedlings, check their condition and local crop guidance rather than relying on the forecast alone.'
         notices.append(dict(kind='rain',title='Precipitation in the forecast',dates=[day['date'] for day in rain_days],
                             forecast_values=[dict(date=day['date'], precipitation_mm=day['precipitation']) for day in rain_days],
                             reason='At least one forecast day has more than 0 mm precipitation. This includes rain, showers or snow; it is not a heavy-rain or flood warning.',action=action))
     if preferences['dry'] and all(day['precipitation'] == 0 for day in days):
+        if approach == 'rainwater':
+            action = 'Check the water already stored and the reliability of other available sources. Do not assume the collection system will refill during these forecast days.'
+        elif approach == 'water-log':
+            action = 'Record that the forecast shows no precipitation, then keep actual rainfall observations and water-use measurements separate in your log.'
+        elif context.get('water') == 'low':
+            action = 'You reported low water availability. Check actual soil moisture, list the water sources available and discuss crop-stage priorities with a local agricultural adviser.'
+        elif context.get('growth') == 'seedling':
+            action = 'Check actual soil moisture and seedling condition, and use local crop guidance to decide what attention is needed. This forecast does not establish drought.'
+        else:
+            action = 'Check actual soil moisture, crop condition and available water before planning your next action. This short forecast does not establish drought.'
         notices.append(dict(kind='dry',title='No precipitation in this three-day forecast',dates=[day['date'] for day in days],
                             forecast_values=[dict(date=day['date'], precipitation_mm=day['precipitation']) for day in days],
                             reason='All three forecast days show 0 mm. This does not establish drought or soil dryness.',
-                            action='Check actual soil moisture and the water available before planning your next action.'))
+                            action=action))
     if preferences['temperature']:
         limit = preferences['temperature_limit']
         warm_days = [day for day in days if day['high'] >= limit]
         if warm_days:
+            stage = context.get('growth')
+            if approach == 'water-log':
+                action = 'Record the forecast maximum separately from any temperature you actually measure at the project site; this reminder is not a crop or health threshold.'
+            elif stage in {'flowering', 'grain filling'}:
+                action = f'Your project records the crop as being at {stage}. Review local advice for this crop stage and check actual site conditions before changing your plan.'
+            else:
+                action = 'Compare the forecast with local guidance for your reported crop and growth stage, and check actual site conditions before changing your plan.'
             notices.append(dict(kind='temperature',title='Your temperature reminder limit is reached',dates=[day['date'] for day in warm_days],
                                 forecast_values=[dict(date=day['date'], maximum_c=day['high']) for day in warm_days],
                                 reason=f'Forecast daily maximum temperature reaches your chosen {limit:g} °C limit. This is not a crop-damage or health threshold.',
-                                action='Review local guidance for your crop and growth stage and check site conditions before changing your plan.'))
+                                action=action))
     return notices
-
 
 def notice_state(watch, now=None, context_values=_UNSET):
     if not watch.get('enabled'):
