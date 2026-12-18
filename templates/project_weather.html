@@ -5,20 +5,20 @@
 <a class="back" href="{{ url_for('draft_detail', draft_id=draft.id) }}">← Project</a>
 <p class="eyebrow">Private weather planning</p><h1>Weather notices.</h1>
 <p class="intro">{{ draft.title }}</p>
-<aside class="notice">Check here when planning your next action. Weather updates only when you press <strong>Check weather now</strong>. No background monitoring, SMS, email or phone notifications are enabled. These are forecast reminders, not official weather warnings.</aside>
-<section class="activity-panel" aria-labelledby="weather-status"><h2 id="weather-status">{{ weather_status }}</h2>
+<aside class="notice" aria-label="Weather notice limitations"><strong>Planning information only.</strong> These reminders are not official warnings or emergency alerts. If local authorities issue an alert, follow their instructions. Check here when planning your next action. Weather updates only when you press <strong>Check weather now</strong>. No background monitoring, SMS, email or phone notifications are enabled. These are forecast reminders, not official weather warnings.</aside>
+<section class="activity-panel" aria-labelledby="weather-status"><h2 id="weather-status" tabindex="-1" aria-live="polite">{{ weather_status }}</h2>
 {% if watch.enabled %}
 <p>Location: <strong>{{ watch.location.label }}</strong></p>
 {% if request.args.get('saved') == '1' %}<p role="status">Preferences saved. Check the weather to generate reminders using these settings.</p>{% endif %}
-{% if watch.last_attempt %}<p class="note">Last check attempted: {{ watch.last_attempt }} (UTC).</p>{% endif %}
+{% if watch.last_attempt %}<p class="note">Last check attempted: <time datetime="{{ watch.last_attempt }}">{{ watch.last_attempt }}</time> (UTC).</p>{% endif %}
 {% if watch.last_error %}<p role="alert">{{ watch.last_error }}</p>{% endif %}
 <form method="post" data-weather-request><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button" name="intent" value="refresh">Check weather now</button><span class="note" role="status" data-weather-feedback></span></form>
-<p class="note">Recent requests may reuse data retrieved within the last 15 minutes. Forecast reminders expire after six hours or at the location's next midnight, whichever comes first. This display limit does not guarantee forecast accuracy.</p>
+<p class="note">Forecast status: {% if current %}<strong>Current for this page’s display window</strong>{% elif watch.snapshot %}<strong>Outdated — reference only; check again</strong>{% else %}<strong>No current forecast available</strong>{% endif %}. Recent requests may reuse data retrieved within the last 15 minutes. Forecast reminders expire after six hours or at the location's next midnight, whichever comes first. This display limit does not guarantee forecast accuracy.</p>
 {% else %}<p>Weather notices are off. Choose a town and your reminder preferences below to get started.</p>{% endif %}
 </section>
 {% if current %}
 <section aria-labelledby="reminders-heading"><h2 id="reminders-heading">Reminders from your last check</h2><div class="dashboard-activity">
-{% for notice in watch.notices %}<article class="activity-panel"><span class="badge">Forecast reminder</span><h3>{{ notice.title }}</h3><p class="note">Dates: {{ notice.dates|join(', ') }} · {{ watch.snapshot.timezone }}</p><p>{{ notice.reason }}</p>
+{% for notice in watch.notices %}<article class="activity-panel"><span class="badge">{{ notice.priority|default("Planning prompt") }}</span><h3>{{ notice.title }}</h3><p class="note">Dates: {{ notice.dates|join(', ') }} · {{ watch.snapshot.timezone }}</p><p>{{ notice.reason }}</p>
 {% if notice.forecast_values %}
 <div class="weather-reminder-details">
 <strong>Forecast details</strong>
@@ -36,7 +36,7 @@
 {% endif %}
 {% if watch.snapshot %}
 <details {% if current %}open{% endif %}><summary>{{ 'Forecast behind these reminders' if current else 'Previous forecast — reference only, refresh needed' }}</summary>
-<p>{{ watch.snapshot.location.label }} · {{ watch.snapshot.timezone }}</p><p>Data retrieved: {{ watch.snapshot.retrieved_at }}. Forecasts can change and may differ from your site.</p>
+<p>{{ watch.snapshot.location.label }} · {{ watch.snapshot.timezone }}</p><p>Data retrieved: <time datetime="{{ watch.snapshot.retrieved_at }}">{{ watch.snapshot.retrieved_at }}</time> (UTC). {% if current %}This forecast is within AdaptTrail’s six-hour display window and matches the location’s current forecast dates.{% else %}This is an older forecast for reference only. Refresh before using it to plan. {% endif %}Forecasts can change and may differ from your site.</p>
 <p class="note">On small screens, scroll the forecast table sideways to see every column. Keyboard users can focus the table region and use the arrow keys.</p><div class="weather-table" tabindex="0" role="region" aria-label="Weather forecast table"><table><caption>Three forecast days from the saved check</caption><thead><tr><th scope="col">Date</th><th scope="col">Low / high (°C)</th><th scope="col">Precipitation (mm)</th></tr></thead><tbody>{% for day in watch.snapshot.days[1:] %}<tr><td>{{ day.date }}</td><td>{{ day.low }} / {{ day.high }}</td><td>{{ day.precipitation }}</td></tr>{% endfor %}</tbody></table></div>
 <p class="note">Weather data: <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. These model values are not measurements at your farm.</p>
 </details>
