@@ -32,10 +32,12 @@ class NoticeRulesTests(unittest.TestCase):
         self.assertEqual([n['kind'] for n in notices],['rain','temperature'])
         self.assertEqual(notices[0]['dates'],[snap['days'][2]['date']])
         self.assertIn('poor drainage',notices[0]['action'])
+        self.assertEqual(notices[0]['priority'], 'Review before forecast rain')
         self.assertEqual(notices[0]['forecast_values'],[dict(date=snap['days'][2]['date'],precipitation_mm=snap['days'][2]['precipitation'])])
         for day in snap['days'][1:]: day['precipitation']=0
         notices = make_notices(snap,prefs,{})
         self.assertEqual([n['kind'] for n in notices],['dry','temperature'])
+        self.assertTrue(all(n['priority'] == 'Planning prompt' for n in notices))
         self.assertIn('does not establish drought',notices[0]['reason'])
         self.assertEqual(len(notices[0]['forecast_values']),3)
         self.assertTrue(all(value['precipitation_mm'] == 0 for value in notices[0]['forecast_values']))
@@ -121,6 +123,8 @@ class WeatherNoticeFlowTests(unittest.TestCase):
         self.assertEqual(self.stored()['snapshot']['retrieved_at'],snap['retrieved_at'])
         page=self.client.get('/drafts/1/weather').data
         self.assertIn(b'Reminders from your last check',page)
+        self.assertIn(b'Planning information only',page)
+        self.assertIn(b'Forecast status:',page)
         self.assertIn(b'Precipitation in the forecast',page)
         self.assertIn(b'1 reminder from the last check',self.client.get('/drafts/1').data)
         self.client.post('/drafts/1/weather',data=dict(csrf_token=self.token,intent='disable'))
