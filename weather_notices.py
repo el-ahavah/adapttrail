@@ -54,7 +54,7 @@ def make_notices(snapshot, preferences, context):
             action = 'Record the forecast dates and amounts separately from any rain you actually observe or measure at the project site.'
         else:
             action = 'Check actual soil moisture before changing watering. If the project has seedlings, check their condition and local crop guidance rather than relying on the forecast alone.'
-        notices.append(dict(kind='rain',title='Precipitation in the forecast',dates=[day['date'] for day in rain_days],
+        notices.append(dict(kind='rain',priority='Review before forecast rain' if context.get('drainage') == 'poor' else 'Planning prompt',title='Precipitation in the forecast',dates=[day['date'] for day in rain_days],
                             forecast_values=[dict(date=day['date'], precipitation_mm=day['precipitation']) for day in rain_days],
                             reason='At least one forecast day has more than 0 mm precipitation. This includes rain, showers or snow; it is not a heavy-rain or flood warning.',action=action))
     if preferences['dry'] and all(day['precipitation'] == 0 for day in days):
@@ -68,7 +68,7 @@ def make_notices(snapshot, preferences, context):
             action = 'Check actual soil moisture and seedling condition, and use local crop guidance to decide what attention is needed. This forecast does not establish drought.'
         else:
             action = 'Check actual soil moisture, crop condition and available water before planning your next action. This short forecast does not establish drought.'
-        notices.append(dict(kind='dry',title='No precipitation in this three-day forecast',dates=[day['date'] for day in days],
+        notices.append(dict(kind='dry',priority='Planning prompt',title='No precipitation in this three-day forecast',dates=[day['date'] for day in days],
                             forecast_values=[dict(date=day['date'], precipitation_mm=day['precipitation']) for day in days],
                             reason='All three forecast days show 0 mm. This does not establish drought or soil dryness.',
                             action=action))
@@ -83,7 +83,7 @@ def make_notices(snapshot, preferences, context):
                 action = f'Your project records the crop as being at {stage}. Review local advice for this crop stage and check actual site conditions before changing your plan.'
             else:
                 action = 'Compare the forecast with local guidance for your reported crop and growth stage, and check actual site conditions before changing your plan.'
-            notices.append(dict(kind='temperature',title='Your temperature reminder limit is reached',dates=[day['date'] for day in warm_days],
+            notices.append(dict(kind='temperature',priority='Planning prompt',title='Your temperature reminder limit is reached',dates=[day['date'] for day in warm_days],
                                 forecast_values=[dict(date=day['date'], maximum_c=day['high']) for day in warm_days],
                                 reason=f'Forecast daily maximum temperature reaches your chosen {limit:g} °C limit. This is not a crop-damage or health threshold.',
                                 action=action))
