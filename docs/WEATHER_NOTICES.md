@@ -18,6 +18,9 @@ This release adds **Open weather notices** to each private project. It is an on-
 - Temperature: the daily maximum reaches or exceeds a limit selected by the user. There is no default crop-damage or health threshold. Values must be finite and between -60 and 60 °C; those are form bounds, not safety limits.
 - A no-match result means none of the selected reminder conditions matched, not that the site is safe.
 - Poor drainage changes the precipitation reminder's next step to checking standing water and seeking local drainage advice. Other next steps reuse the project's preliminary planning approach; they do not calculate irrigation doses.
+- Next steps now use the saved project approach and relevant self-reported context: rainwater projects receive collection/storage checks; water-log projects are prompted to keep forecast values separate from observations; soil-cover projects can receive prompts reflecting reported drainage, water availability or seedling/growth stage.
+- A temperature reminder can mention a recorded crop growth stage, but it does not compare the forecast with a validated crop threshold or diagnose heat stress. A forecast maximum is not a temperature measured at the project site.
+- These are conditional planning prompts only. They do not calculate water needs, recommend a treatment, establish that rain will reach the site, or replace local agricultural, weather or emergency advice.
 
 Forecast data comes from [Open-Meteo](https://open-meteo.com/en/docs), with [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Its daily maximum/minimum temperatures and precipitation totals are model data, not farm measurements. Documentation and [usage terms](https://open-meteo.com/en/terms) checked 20 October 2026. The non-commercial free endpoint has usage limits and no availability guarantee; scaling or monetization requires reviewing the terms again. No subscription was created.
 
