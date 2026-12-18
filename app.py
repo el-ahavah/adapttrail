@@ -254,7 +254,7 @@ def project_weather(draft_id):
                 if not snapshot_current(snapshot):
                     raise WeatherUnavailable('Weather snapshot is outdated.')
                 context, context_updated = project_context_values(draft)
-                watch.update(snapshot=snapshot, notices=make_notices(snapshot, watch['preferences'], context),
+                watch.update(snapshot=snapshot, notices=make_notices(snapshot, watch['preferences'], context | {'approach': draft['source_id']}),
                              context_updated=context_updated, context_values=context, version=NOTICE_VERSION, last_error=None)
             except WeatherUnavailable:
                 watch['last_error'] = 'Could not update weather. Any previous snapshot is for reference only; try again later.'
