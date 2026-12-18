@@ -10,3 +10,14 @@
 .weather-reminder-details{margin:1rem 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 .weather-reminder-details ul{margin:.5rem 0 0;padding-left:1.25rem}
 .weather-reminder-details li{margin:.35rem 0;overflow-wrap:anywhere}
+
+/* Stage 4: clear priority and readable status on narrow screens. */
+.weather-reminder-details{overflow-wrap:anywhere}
+#weather-status:focus{outline:2px solid currentColor;outline-offset:4px}
+[data-weather-request] :focus-visible,.weather-table:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){
+  .weather-reminder-details{padding:12px}
+  .weather-reminder-details li{line-height:1.5}
+  .activity-panel{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){[data-weather-request] .button{transition:none}}
