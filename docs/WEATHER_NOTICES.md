@@ -11,6 +11,14 @@ This release adds **Open weather notices** to each private project. It is an on-
    Each matching reminder also displays the forecast values that triggered it: daily precipitation in millimetres or daily maximum temperature in °C, with the relevant forecast date. These are model values, not observations at the project site.
 5. Turn off notices to remove their saved location, preferences and latest snapshot. Earlier assessment snapshots are separate and remain unchanged.
 
+## Reminder priority, status and accessibility
+
+Each reminder is labelled as a **Planning prompt** or, when poor drainage has been reported and forecast precipitation is present, **Review before forecast rain**. This label reflects the saved project context; it is not a severity rating, flood prediction or official warning. Follow local authority alerts and emergency instructions instead of relying on AdaptTrail.
+
+The page states whether a forecast is current under the application's six-hour/local-midnight/context rules, outdated and reference-only, or unavailable. Retrieval timestamps are shown in UTC. “Current” describes display eligibility only; it does not guarantee forecast accuracy or that conditions at the project site match the model.
+
+Reminder status uses a live region, the forecast table has a named keyboard-focusable region, and visible keyboard focus and narrow-screen spacing are provided. These changes improve basic usability but do not replace a full screen-reader, keyboard, contrast and mobile-device accessibility audit.
+
 ## Rules and boundaries
 
 - Precipitation: at least one of the three forecast days has precipitation greater than zero. This includes rain, showers and snow, not only rainfall. It is not a flood or heavy-rain warning.
