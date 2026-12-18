@@ -43,6 +43,35 @@ class NoticeRulesTests(unittest.TestCase):
         prefs.update(rain=False,dry=False,temperature_limit=31)
         self.assertEqual(make_notices(snap,prefs,{}),[])
 
+    def test_project_aware_actions_use_saved_context_without_claiming_measurements(self):
+        snap = sample()
+        rain = dict(rain=True, dry=False, temperature=False, temperature_limit=None)
+        dry = dict(rain=False, dry=True, temperature=False, temperature_limit=None)
+        temperature = dict(rain=False, dry=False, temperature=True, temperature_limit=30)
+
+        rainwater = make_notices(snap, rain, dict(approach='rainwater'))
+        self.assertIn('storage capacity', rainwater[0]['action'])
+        self.assertIn('not the amount', rainwater[0]['action'])
+
+        poor_drainage = make_notices(snap, rain, dict(approach='garden-mulch', drainage='poor'))
+        self.assertIn('poor drainage', poor_drainage[0]['action'])
+
+        for day in snap['days'][1:]:
+            day['precipitation'] = 0
+        low_water = make_notices(snap, dry, dict(approach='garden-mulch', water='low'))
+        self.assertIn('low water availability', low_water[0]['action'])
+        seedlings = make_notices(snap, dry, dict(approach='garden-mulch', growth='seedling'))
+        self.assertIn('seedling condition', seedlings[0]['action'])
+        water_log = make_notices(snap, dry, dict(approach='water-log'))
+        self.assertIn('actual rainfall observations', water_log[0]['action'])
+        self.assertIn('does not establish drought', water_log[0]['reason'])
+
+        crop_stage = make_notices(snap, temperature, dict(approach='garden-mulch', growth='flowering'))
+        self.assertIn('flowering', crop_stage[0]['action'])
+        self.assertIn('not a crop-damage or health threshold', crop_stage[0]['reason'])
+        log_temperature = make_notices(snap, temperature, dict(approach='water-log'))
+        self.assertIn('actually measure', log_temperature[0]['action'])
+
     def test_freshness_age_future_time_and_location_midnight(self):
         snap = sample()
         now = datetime.fromisoformat(snap['retrieved_at'])
