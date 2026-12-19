@@ -3,7 +3,7 @@ import sqlite3
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
-from app import app, database
+from app import app, database, low_data_enabled
 from weather import forecast, WeatherUnavailable
 from weather_notices import make_notices, parse_preferences, snapshot_current, notice_state
 from test_drafts import DraftTests
@@ -18,6 +18,18 @@ def sample():
 
 
 class NoticeRulesTests(unittest.TestCase):
+    def test_low_data_mode_respects_browser_hint_and_explicit_choice(self):
+        with app.test_request_context('/', headers={'Save-Data': 'on'}):
+            self.assertTrue(low_data_enabled())
+        with app.test_request_context('/', headers={
+            'Save-Data': 'on', 'Cookie': 'adapttrail-data-mode=standard'
+        }):
+            self.assertFalse(low_data_enabled())
+        with app.test_request_context('/', headers={
+            'Save-Data': 'off', 'Cookie': 'adapttrail-data-mode=low'
+        }):
+            self.assertTrue(low_data_enabled())
+
     def test_preferences_reject_bad_limits_and_empty_selection(self):
         for limit in ['', 'NaN', 'inf', '-61', '61', 'oops']:
             self.assertTrue(parse_preferences(dict(temperature='yes',temperature_limit=limit))[1])
