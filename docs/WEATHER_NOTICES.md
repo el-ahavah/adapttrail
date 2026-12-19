@@ -38,6 +38,8 @@ The weather preference form uses a search-appropriate town input, clear instruct
 
 These changes improve form clarity and touch usability. They do not constitute a full mobile-device or accessibility audit. Low-data mode is a site-wide display preference documented on the Accessibility & data use page; weather checks still require an internet connection and an explicit user request. This stage does not add offline storage, background requests, push notifications, SMS, email or USSD access.
 
+When Low Data is enabled, the weather page also skips its optional progress-enhancement JavaScript. Town search, preference saving, refresh and disable actions remain native HTML form submissions and continue to work without that script.
+
 ## Freshness and failure behavior
 
 The saved retrieval time is preserved, including when the existing 15-minute provider cache supplies data. The UI suppresses current reminder cards once the snapshot is six hours old, at the location's next midnight, after project context changes, or after a failed refresh. Six hours is an application display policy, not a claim of forecast validity.
