@@ -32,6 +32,12 @@ Reminder status uses a live region, the forecast table has a named keyboard-focu
 
 Forecast data comes from [Open-Meteo](https://open-meteo.com/en/docs), with [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Its daily maximum/minimum temperatures and precipitation totals are model data, not farm measurements. Documentation and [usage terms](https://open-meteo.com/en/terms) checked 20 October 2026. The non-commercial free endpoint has usage limits and no availability guarantee; scaling or monetization requires reviewing the terms again. No subscription was created.
 
+## Stage 5: mobile form usability and data-conscious access
+
+The weather preference form uses a search-appropriate town input, clear instructions for choosing a matching location, and descriptive associations between help text and controls. Reminder checkboxes have larger touch targets and their text remains grouped with the control on narrow screens. The form remains a standard HTML POST form; JavaScript is progressive enhancement, not a requirement to submit preferences or refresh weather.
+
+These changes improve form clarity and touch usability. They do not constitute a full mobile-device or accessibility audit. Low-data mode is a site-wide display preference documented on the Accessibility & data use page; weather checks still require an internet connection and an explicit user request. This stage does not add offline storage, background requests, push notifications, SMS, email or USSD access.
+
 ## Freshness and failure behavior
 
 The saved retrieval time is preserved, including when the existing 15-minute provider cache supplies data. The UI suppresses current reminder cards once the snapshot is six hours old, at the location's next midnight, after project context changes, or after a failed refresh. Six hours is an application display policy, not a claim of forecast validity.
