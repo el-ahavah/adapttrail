@@ -21,3 +21,13 @@
   .activity-panel{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){[data-weather-request] .button{transition:none}}
+
+/* Stage 5: clearer touch targets and compact form guidance on phones. */
+[data-weather-request] .weather-choice{display:flex;align-items:flex-start;gap:.65rem;padding:.65rem .25rem;line-height:1.45;cursor:pointer}
+[data-weather-request] .weather-choice input[type="checkbox"]{width:1.35rem;height:1.35rem;flex:0 0 1.35rem;margin:.05rem 0 0}
+[data-weather-request] input[type="search"],[data-weather-request] input[type="number"]{min-height:44px}
+[data-weather-request] select{min-height:44px}
+@media(max-width:600px){
+  [data-weather-request] .weather-choice{padding:.75rem .25rem}
+  [data-weather-request] fieldset .button{width:100%;min-height:44px}
+}
