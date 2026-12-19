@@ -61,5 +61,5 @@
 </form>
 {% if watch.enabled %}<form method="post" class="draft-actions" data-weather-request><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button secondary" name="intent" value="disable">Turn off and remove saved weather</button><span class="note" role="status" data-weather-feedback></span></form>{% endif %}
 </section>
-<script src="{{ url_for('static', filename='weather-notices.js') }}" defer></script>
+{% if not low_data %}<script src="{{ url_for('static', filename='weather-notices.js') }}" defer></script>{% endif %}
 {% endblock %}
