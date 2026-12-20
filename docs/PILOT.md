@@ -37,6 +37,10 @@ Prepare and share these documents before any recruitment:
 
 Complete every bracketed field in the information sheet, agree the data-handling arrangements, and review the consent process for the actual community and language before use. These are templates only; adding them to the repository does not mean recruitment or consent has occurred.
 
+## Pilot readiness checklist
+
+Before recruitment or sessions, complete the [Farmer Pilot Readiness Checklist](PILOT_READINESS_CHECKLIST.md). Check each item against actual evidence and document a GO/NO-GO decision privately. A completed checklist document is not itself proof that the application or arrangements are ready.
+
 ## Recruitment and screening
 
 Use the [Farmer Pilot Recruitment and Participant-Screening Guide](PILOT_RECRUITMENT_SCREENING.md) to plan fair, voluntary invitations and minimal eligibility screening. It is a preparation document only; do not begin recruitment until the prerequisites and participant-facing materials above are complete.
