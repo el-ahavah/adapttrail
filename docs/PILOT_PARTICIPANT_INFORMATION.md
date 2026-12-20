@@ -24,7 +24,7 @@ A facilitator will guide you through a short session. You may be asked to:
 - add a practice observation and find it in the project history; and
 - preview what a public story would show, without publishing it.
 
-You may skip any activity. The session is expected to take approximately **[insert estimated duration]**. The facilitator may take brief notes about which tasks were easy or difficult and what could be improved.
+You may skip any activity. The session is expected to take approximately **30–45 minutes**. The facilitator may take brief notes about which tasks were easy or difficult and what could be improved.
 
 Please do not enter passwords, exact home or farm addresses, financial details, another person's personal information, or sensitive farm records. You do not need to make any real farming decision or change any real practice for this session.
 
