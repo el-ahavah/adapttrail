@@ -29,6 +29,8 @@ The pilot organiser should:
 
 ## Participant-facing documents
 
+Before a session, facilitators should use the [Facilitator Session Script](PILOT_FACILITATOR_SCRIPT.md) for a consistent welcome, consent explanation, neutral task prompts, note-taking and stop conditions.
+
 Prepare and share these documents before any recruitment:
 - [Participant Information Sheet](PILOT_PARTICIPANT_INFORMATION.md): explains the purpose, activities, limits, risks, privacy and organiser contacts.
 - [Participant Consent Form](PILOT_CONSENT_FORM.md): records participation consent and separate optional permissions.
