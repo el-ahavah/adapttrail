@@ -86,6 +86,10 @@ Pause the session and record the issue if a participant:
 
 Correct misunderstandings plainly. Do not provide improvised agronomic advice. Refer practical farming questions to the local qualified adviser. If private information is entered, follow the account/data handling process and do not copy it into research notes or public issues.
 
+## Feedback and evaluation template
+
+Use the [Feedback and Evaluation Template](PILOT_FEEDBACK_EVALUATION_TEMPLATE.md) to summarise actual participation counts, task outcomes, comprehension issues, safety/privacy concerns, decisions and retesting. Keep completed copies in the approved restricted location; do not commit completed participant records to this repository.
+
 ## Review and decision rules
 
 After each session, review the notes without trying to infer broad farmer or regional preferences from a small group. Summarise:
