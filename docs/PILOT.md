@@ -27,6 +27,14 @@ The pilot organiser should:
 5. Decide who can access feedback, where it will be stored, how long it will be kept, and the deletion date. Keep research notes separate from the public GitHub repository and from participants' AdaptTrail accounts.
 6. Obtain permission from any local organisation or venue required to conduct the sessions. Participation must not affect access to services, support, or benefits.
 
+## Participant-facing documents
+
+Prepare and share these documents before any recruitment:
+- [Participant Information Sheet](PILOT_PARTICIPANT_INFORMATION.md): explains the purpose, activities, limits, risks, privacy and organiser contacts.
+- [Participant Consent Form](PILOT_CONSENT_FORM.md): records participation consent and separate optional permissions.
+
+Complete every bracketed field in the information sheet, agree the data-handling arrangements, and review the consent process for the actual community and language before use. These are templates only; adding them to the repository does not mean recruitment or consent has occurred.
+
 ## Participant explanation and consent
 
 Explain this in the participant's preferred language before starting:
