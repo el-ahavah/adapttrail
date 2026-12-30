@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from app import app, database
+from test_helpers import register_and_login
 
 
 class DraftTests(unittest.TestCase):
@@ -10,11 +11,14 @@ class DraftTests(unittest.TestCase):
         self.previous = app.config['DATABASE']
         app.config.update(TESTING=True, DATABASE=str(Path(self.directory.name) / 'test.sqlite3'))
         self.client = app.test_client()
-        self.client.get('/register')
-        with self.client.session_transaction() as session:
-            token = session['csrf_token']
-        self.client.post('/register', data=dict(csrf_token=token, username='alice', password='long-password-123', confirmation='long-password-123'))
-        self.client.post('/login', data=dict(csrf_token=token, username='alice', password='long-password-123'))
+
+        register_and_login(
+            self,
+            self.client,
+            username='alice',
+            password='long-password-123'
+        )
+
         self.client.get('/drafts/new')
         with self.client.session_transaction() as session:
             self.token = session['csrf_token']
@@ -52,9 +56,14 @@ class DraftTests(unittest.TestCase):
         stranger.get('/register')
         with stranger.session_transaction() as session:
             token = session['csrf_token']
-        stranger.post('/register', data=dict(csrf_token=token, username='bob',
-                       password='another-password-123', confirmation='another-password-123'))
-        stranger.post('/login', data=dict(csrf_token=token, username='bob', password='another-password-123'))
+
+        register_and_login(
+            self,
+            stranger,
+            username='bob',
+            password='another-password-123'
+        )
+
         self.assertEqual(stranger.get('/drafts/1/history').status_code, 404)
         self.assertNotIn('private lesson', stranger.get('/discover').get_data(as_text=True))
         self.client.post('/drafts/1/delete', data=dict(csrf_token=self.token, confirm='delete'))
@@ -125,6 +134,7 @@ class DraftTests(unittest.TestCase):
         self.assertIn(b'0 of 1 completed', self.client.get(path).data)
         self.assertIn(b'private-task', self.client.get(path).data)
 
+    
     def test_checklist_owner_and_project_isolation(self):
         self.client.post('/drafts/new', data=self.data)
         self.client.post('/drafts/new', data=self.data | dict(title='Other project'))
@@ -134,10 +144,12 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(stranger.get('/drafts/1/tasks').status_code, 302)
         self.assertEqual(stranger.post('/drafts/1/tasks/1', data=dict(intent='complete')).status_code, 302)
         stranger.get('/register')
-        with stranger.session_transaction() as saved:
-            token = saved['csrf_token']
-        stranger.post('/register', data=dict(csrf_token=token, username='task_bob', password='long-password-123', confirmation='long-password-123'))
-        stranger.post('/login', data=dict(csrf_token=token, username='task_bob', password='long-password-123'))
+        register_and_login(
+            self,
+            stranger,
+            username='task_bob',
+            password='long-password-123'
+        )
         stranger.get('/drafts')
         with stranger.session_transaction() as saved:
             token = saved['csrf_token']
@@ -150,6 +162,7 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(published.status_code, 302)
         self.assertNotIn(b'Private action', stranger.get(published.location).data)
         self.assertNotIn(b'Private action', stranger.get('/discover').data)
+
 
     def test_save_reopen_and_escape(self):
         response = self.client.post('/drafts/new', data=self.data)
@@ -207,11 +220,12 @@ class DraftTests(unittest.TestCase):
     def test_accounts_isolate_all_draft_operations(self):
         self.client.post('/drafts/new', data=self.data)
         bob = app.test_client()
-        bob.get('/register')
-        with bob.session_transaction() as session:
-            token = session['csrf_token']
-        bob.post('/register', data=dict(csrf_token=token, username='bob', password='another-password-123', confirmation='another-password-123'))
-        bob.post('/login', data=dict(csrf_token=token, username='bob', password='another-password-123'))
+        register_and_login(
+            self,
+            bob,
+            username='bob',
+            password='another-password-123'
+        )
         bob.get('/drafts')
         with bob.session_transaction() as session:
             token = session['csrf_token']
@@ -277,8 +291,14 @@ class DraftTests(unittest.TestCase):
         stranger.get('/register')
         with stranger.session_transaction() as session:
             token = session['csrf_token']
-        stranger.post('/register', data=dict(csrf_token=token, username='dashboardbob', password='another-password-123', confirmation='another-password-123'))
-        stranger.post('/login', data=dict(csrf_token=token, username='dashboardbob', password='another-password-123'))
+
+        register_and_login(
+            self,
+            stranger,
+            username='dashboardbob',
+            password='another-password-123'
+        )
+
         private = stranger.get('/drafts').get_data(as_text=True)
         self.assertNotIn('Private dashboard lesson', private)
         self.assertNotIn('More information needed', private)
